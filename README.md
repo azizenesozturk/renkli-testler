@@ -1,5 +1,7 @@
 # Renkli Testler 🎨
 
+🔗 **Canlı Site:** [renkli-testler.vercel.app](https://renkli-testler.vercel.app/)
+
 Google Gemini yapay zeka API'si ile **dinamik olarak** içerik üreten, eğlenceli kişilik testleri ve tahmin oyunu uygulaması.
 
 ## 🤖 Yapay Zeka Entegrasyonu (Projenin Kalbi)

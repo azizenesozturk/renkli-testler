@@ -4,21 +4,27 @@ simge: world
 ## Sonuçlar
 
 ### Japonya
+simge: japonya
 Tren 12 saniye gecikse özür mektubu bekleyen birisin, orada gerçekten yazıyorlar. Çekmecelerinin içindeki kutuların içinde de kutu var. Kiraz çiçekleri açınca seni arayacaklar, hazır ol.
 
 ### İtalya
+simge: italya
 Öğle yemeğin akşam yemeğine bağlanıyor, arada da ufak bir şeyler atıştırıyorsun. Makarnayı kırarak tencereye atanı görünce içinden bir şey kopuyor. Valizini hazırla, içine yalnızca bol pantolon koy.
 
 ### İzlanda
+simge: izlanda
 İdeal kalabalığın iki koyun ve bir yanardağ. Yazın güneş batmıyor, yani "geç oldu, kalkalım" bahanen de yok. Kazağını şimdiden giy, temmuz bile olsa.
 
 ### Brezilya
+simge: brezilya
 Sen yürürken arkadan davul sesi geliyor, davulcu da nereden çıktığını bilmiyor. Pazartesi toplantısını sahilde yapmayı önerdin ve kabul edildi. Güneş kremini unutma, enerjin zaten kendi kendine yanıyor.
 
 ### Mısır
+simge: misirUlke
 Bir işe başladın mı dört bin yıl ayakta kalsın istiyorsun. Komşuların deve, manzaran piramit, ayakkabının içi hep kum. Bilmece soran bir heykel görürsen cevap verme, muhabbeti uzuyor.
 
 ### Kanada
+simge: kanada
 Kapıya çarpınca kapıdan özür diliyorsun. Bahçene geyik girmiş, sen ona çay koymuşsun. Akçaağaç şurubunu her şeye dökebilirsin, artık kimse karışmayacak.
 
 ## Sorular

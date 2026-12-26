@@ -822,6 +822,13 @@ button.pixel-box:active {
 
 /* ---- Surat Yap ---- */
 
+.face-choices {
+  display: grid;
+  gap: 30px;
+  margin: 28px 0 40px;
+  padding: 0 4px;
+}
+
 /* 32x32 çizim: 192px'te her kare tam 6px olur */
 .result-stage.is-large {
   width: 256px;

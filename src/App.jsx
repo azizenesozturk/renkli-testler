@@ -10,13 +10,13 @@ const FacePage = import.meta.env.SURAT_YAP ? lazy(() => import('./pages/FacePage
 const MeasurePage = import.meta.env.OLCUM ? lazy(() => import('./pages/MeasurePage')) : null;
 
 function App() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const navigationType = useNavigationType();
 
   // Yeni sayfa en üstten açılsın; geri tuşunda (POP) eski yerini tarayıcı bulur
   useLayoutEffect(() => {
     if (navigationType !== 'POP') window.scrollTo(0, 0);
-  }, [pathname, navigationType]);
+  }, [pathname, search, navigationType]);
 
   return (
     <Routes>

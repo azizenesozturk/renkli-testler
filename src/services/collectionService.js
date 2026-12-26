@@ -1,11 +1,15 @@
-// Surat yaparak bulunan karakterlerin adları yalnızca bu cihazda (tarayıcıda) saklanır
+// Surat yaparak bulunan karakterler ve ülkeler yalnızca bu cihazda (tarayıcıda) saklanır.
+// Kaydedilen tek şey bulunanların kısa adıdır. İki oyunun koleksiyonu ayrı durur.
 import { characters } from '../data/characters';
 
-const STORAGE_KEY = 'renkli-testler:koleksiyon';
+const STORAGE_KEYS = {
+  karakter: 'renkli-testler:koleksiyon',
+  ulke: 'renkli-testler:ulke-koleksiyonu',
+};
 
-export function getFoundCharacters() {
+export function getFound(game) {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS[game]));
     return characters.map((item) => item.id).filter((id) => Array.isArray(saved) && saved.includes(id));
   } catch (err) {
     console.error('Koleksiyon okunamadı:', err);
@@ -14,7 +18,7 @@ export function getFoundCharacters() {
 }
 
 // Kaydedemezse (gizli sekme, dolu depo) hata fırlatır
-export function saveFoundCharacter(id) {
-  const found = [...new Set([...getFoundCharacters(), id])];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(found));
+export function saveFound(game, id) {
+  const found = [...new Set([...getFound(game), id])];
+  localStorage.setItem(STORAGE_KEYS[game], JSON.stringify(found));
 }

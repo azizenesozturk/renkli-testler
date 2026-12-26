@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { colors } from '../data/colors';
 import { characters } from '../data/characters';
-import { getFoundCharacters, saveFoundCharacter } from '../services/collectionService';
+import { countries } from '../data/countries';
+import { pictures } from '../data/pictures';
+import { getFound, saveFound } from '../services/collectionService';
 import { loadFaceReader, readPhoto } from '../services/faceReader';
 import { findCharacterInPhoto } from '../services/faceRules';
 import { withCountPossessive } from '../services/turkish';
@@ -17,31 +19,100 @@ const problems = {
   unreadable: 'Bu dosya açılamadı. Başka bir fotoğraf seç.',
   offline: 'İnternetin yetmedi, tekrar dene.',
   missing: 'Surat okuyucu sitede bulunamadı. Sayfayı yenileyip tekrar dene.',
-  reader: 'Bu telefon surat okuyamadı. Karakterini aşağıdan kendin seç.',
+  reader: 'Bu telefon surat okuyamadı. Sonucunu aşağıdan kendin seç.',
 };
 
-function countText(count) {
-  if (count === 0) return '12 karakterden henüz hiçbirini bulmadın';
-  if (count === characters.length) return '12 karakterin hepsini buldun!';
-  return `12 karakterden ${withCountPossessive(count)} buldun`;
+// İki oyun da aynı surat okuyucuyu kullanır, yalnızca gösterdikleri değişir.
+// Adresteki ?oyun= değeri hangisinin açılacağını söyler.
+const games = {
+  karakter: {
+    items: characters,
+    color: characters[0].color,
+    title: 'Surat Yap',
+    lead: 'Suratını yap, karakterin çıksın.',
+    shareTitle: 'Surat Yap',
+    newText: 'Yeni karakter buldun!',
+    pickText: 'Karakterini kendin seç',
+    noneText: '12 karakterden henüz hiçbirini bulmadın',
+    allText: '12 karakterin hepsini buldun!',
+    someText: '12 karakterden',
+    next: { to: '/test/hangi-ulkeye-ait-olmalisin', text: 'Peki hangi ülkeye aitsin?' },
+  },
+  ulke: {
+    items: countries,
+    color: pictures.world.color,
+    title: 'Suratın seni nereye gönderiyor?',
+    lead: 'Suratını yap, biletin kesilsin. Yalnızca ifadene bakılır, nereli olduğun tahmin edilmez.',
+    shareTitle: 'Suratın seni nereye gönderiyor?',
+    newText: 'Yeni ülke buldun!',
+    pickText: 'Ülkeni kendin seç',
+    noneText: '12 ülkeden henüz hiçbirini bulmadın',
+    allText: '12 ülkenin hepsini buldun!',
+    someText: '12 ülkeden',
+    next: { to: '/surat-yap?oyun=karakter', text: 'Karakterimi bul' },
+  },
+};
+
+function countText(game, count) {
+  if (count === 0) return game.noneText;
+  if (count === game.items.length) return game.allText;
+  return `${game.someText} ${withCountPossessive(count)} buldun`;
 }
 
 export default function FacePage() {
-  const [character, setCharacter] = useState(null);
-  const [found, setFound] = useState(getFoundCharacters);
+  const [params] = useSearchParams();
+  const gameId = params.get('oyun');
+  // key: oyun değişince önceki oyunun sonucu ekranda kalmasın
+  return Object.hasOwn(games, gameId ?? '') ? <FaceGame key={gameId} gameId={gameId} /> : <GameChoice />;
+}
+
+function GameChoice() {
+  return (
+    <div className="page is-narrow">
+      <Link to="/" aria-label="Ana sayfaya dön" className="back-link">
+        <Icon name="back" color={colors.cream} size={28} />
+      </Link>
+      <h1 className="screen-title">Surat Yap <span className="trial-badge">Deneme</span></h1>
+      <p className="screen-lead">Suratını yap, gerisini bize bırak. Hangisini istersin?</p>
+      <div className="face-choices">
+        <Link to="/surat-yap?oyun=karakter" className="pixel-box feature-card" style={{ '--color': games.karakter.color }}>
+          <span>
+            <span className="feature-title">Karakterimi bul</span>
+            <span className="feature-text">Suratın hangi karakter?</span>
+          </span>
+          <PixelPicture rows={characters[0].rows} className="feature-picture" />
+        </Link>
+        <Link to="/surat-yap?oyun=ulke" className="pixel-box feature-card" style={{ '--color': games.ulke.color }}>
+          <span>
+            <span className="feature-title">Beni bir ülkeye gönder</span>
+            <span className="feature-text">Suratın seni nereye gönderiyor?</span>
+          </span>
+          <PixelPicture name="world" className="feature-picture" />
+        </Link>
+      </div>
+      {import.meta.env.OLCUM && <Link to="/surat-olcum" className="pixel-box pixel-button is-quiet is-wide">Surat ölçümü</Link>}
+    </div>
+  );
+}
+
+function FaceGame({ gameId }) {
+  const game = games[gameId];
+  // Çıkan sonuç: karakter ya da ülke
+  const [result, setResult] = useState(null);
+  const [found, setFound] = useState(() => getFound(gameId));
   const [isNew, setIsNew] = useState(false);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isReading, setIsReading] = useState(false);
   // Surat okuyucu inerken yüzde, inmiyorken null
   const [progress, setProgress] = useState(null);
   const [error, setError] = useState('');
-  // Karakterleri önceden göstermesin diye elle seçme yalnızca surat okunamayınca çıkar
+  // Sonuçları önceden göstermesin diye elle seçme yalnızca surat okunamayınca çıkar
   const [needsPicker, setNeedsPicker] = useState(import.meta.env.OLCUM);
   const [isPickerOpen, setIsPickerOpen] = useState(false);
 
-  // Elle seçilen karakter koleksiyona girmez
+  // Elle seçilen sonuç koleksiyona girmez
   function handlePick(item) {
-    setCharacter(item);
+    setResult(item);
     setIsNew(false);
     setError('');
     window.scrollTo(0, 0);
@@ -49,7 +120,7 @@ export default function FacePage() {
 
   function handleOpenCamera() {
     setError('');
-    setCharacter(null);
+    setResult(null);
     setIsCameraOpen(true);
     window.scrollTo(0, 0);
   }
@@ -65,15 +136,15 @@ export default function FacePage() {
   function handleFound(id) {
     setIsCameraOpen(false);
     setNeedsPicker(import.meta.env.OLCUM);
-    setCharacter(characters.find((item) => item.id === id));
+    setResult(game.items.find((item) => item.id === id));
     setIsNew(!found.includes(id));
     setFound(characters.map((item) => item.id).filter((other) => other === id || found.includes(other)));
     window.scrollTo(0, 0);
     try {
-      saveFoundCharacter(id);
+      saveFound(gameId, id);
     } catch (err) {
       console.error(err);
-      setError('Karakter bu cihaza kaydedilemedi, sayfayı kapatınca koleksiyondan silinir.');
+      setError('Sonucun bu cihaza kaydedilemedi, sayfayı kapatınca koleksiyondan silinir.');
     }
   }
 
@@ -94,7 +165,7 @@ export default function FacePage() {
 
     setIsReading(true);
     setError('');
-    setCharacter(null);
+    setResult(null);
     const { problem, values } = await readPhoto(file, setProgress);
     setIsReading(false);
     if (problem) handleProblem({ problem });
@@ -103,51 +174,49 @@ export default function FacePage() {
 
   if (isCameraOpen) {
     return (
-      <div className="page is-narrow" style={{ '--color': characters[0].color }}>
+      <div className="page is-narrow" style={{ '--color': game.color }}>
         <FaceCamera onFound={handleFound} onProblem={handleProblem} onCancel={() => setIsCameraOpen(false)} />
       </div>
     );
   }
 
   return (
-    <div className="page is-narrow" style={{ '--color': character?.color ?? characters[0].color }}>
-      <Link to="/" aria-label="Ana sayfaya dön" className="back-link">
+    <div className="page is-narrow" style={{ '--color': result?.color ?? game.color }}>
+      <Link to="/surat-yap" aria-label="Oyun seçimine dön" className="back-link">
         <Icon name="back" color={colors.cream} size={28} />
       </Link>
 
-      {character ? (
+      {result ? (
         <>
           <section className="pixel-box panel" aria-live="polite">
-            <p className="result-test">{isNew ? 'Yeni karakter buldun!' : 'Surat Yap'} <span className="trial-badge">Deneme</span></p>
+            <p className="result-test">{isNew ? game.newText : 'Surat Yap'} <span className="trial-badge">Deneme</span></p>
             <div className="result-stage is-large">
-              <PixelPicture key={character.id} rows={character.rows} className="result-picture" />
+              <PixelPicture key={result.id} rows={result.rows} className="result-picture" />
             </div>
-            <h1 className="result-name">{character.name}</h1>
-            <p className="character-kind">{character.kind}</p>
-            <p className="result-comment">{character.comment}</p>
+            <h1 className="result-name">{result.name}</h1>
+            <p className="character-kind">{result.kind}</p>
+            <p className="result-comment">{result.comment}</p>
           </section>
           <ShareButton
-            key={character.id}
-            card={{ title: 'Surat Yap', name: character.name, comment: character.comment, rows: character.rows, color: character.color }}
+            key={result.id}
+            card={{ title: game.shareTitle, name: result.name, comment: result.comment, rows: result.rows, color: result.color }}
           />
-          <Link to="/test/hangi-ulkeye-ait-olmalisin" className="pixel-box pixel-button is-quiet is-wide">
-            Peki hangi ülkeye aitsin?
-          </Link>
+          <Link to={game.next.to} className="pixel-box pixel-button is-quiet is-wide">{game.next.text}</Link>
         </>
       ) : (
         <>
-          <h1 className="screen-title">Surat Yap <span className="trial-badge">Deneme</span></h1>
-          <p className="screen-lead">Suratını yap, karakterin çıksın.</p>
+          <h1 className="screen-title">{game.title} <span className="trial-badge">Deneme</span></h1>
+          <p className="screen-lead">{game.lead}</p>
         </>
       )}
 
       <div className="photo-box">
         {error && <p className="error-text" role="alert">{error}</p>}
-        <button onClick={handleOpenCamera} disabled={isReading} className={`pixel-box pixel-button is-wide ${character ? 'is-dark' : ''}`}>
-          {character ? 'Yeniden dene' : 'Kamerayı aç'}
+        <button onClick={handleOpenCamera} disabled={isReading} className={`pixel-box pixel-button is-wide ${result ? 'is-dark' : ''}`}>
+          {result ? 'Yeniden dene' : 'Kamerayı aç'}
         </button>
         <label className="pixel-box pixel-button is-wide is-dark">
-          {isReading ? (progress === null ? 'Suratına bakıyorum…' : 'Fotoğrafın hazır, bekle…') : character ? 'Başka fotoğraf seç' : 'Fotoğraf seç'}
+          {isReading ? (progress === null ? 'Suratına bakıyorum…' : 'Fotoğrafın hazır, bekle…') : result ? 'Başka fotoğraf seç' : 'Fotoğraf seç'}
           <input type="file" accept="image/*" onClick={handleOpenPicker} onChange={handlePhoto} disabled={isReading} />
         </label>
         {progress === null
@@ -157,9 +226,9 @@ export default function FacePage() {
       </div>
 
       <h2 className="home-heading">Koleksiyon</h2>
-      <p className="screen-lead">{countText(found.length)}</p>
+      <p className="screen-lead">{countText(game, found.length)}</p>
       <ul className="collection">
-        {characters.map((item) => {
+        {game.items.map((item) => {
           const isFound = found.includes(item.id);
           return (
             <li key={item.id} className={`pixel-box ${isFound ? '' : 'is-dark'}`} style={isFound ? { '--color': item.color } : undefined}>
@@ -173,15 +242,15 @@ export default function FacePage() {
 
       {needsPicker && (
         <details className="picker" open={isPickerOpen} onToggle={(event) => setIsPickerOpen(event.currentTarget.open)}>
-          <summary>Karakterini kendin seç</summary>
+          <summary>{game.pickText}</summary>
           <p>Buradan seçtiklerin koleksiyona girmez.</p>
           <div className="character-buttons">
-            {characters.map((item) => (
+            {game.items.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handlePick(item)}
-                aria-pressed={item === character}
-                className={`pixel-box pixel-button ${item === character ? '' : 'is-dark'}`}
+                aria-pressed={item === result}
+                className={`pixel-box pixel-button ${item === result ? '' : 'is-dark'}`}
               >
                 <PixelPicture rows={item.rows} />
                 {item.name}
@@ -190,8 +259,6 @@ export default function FacePage() {
           </div>
         </details>
       )}
-
-      {import.meta.env.OLCUM && <Link to="/surat-olcum" className="pixel-box pixel-button is-quiet is-wide">Surat ölçümü</Link>}
     </div>
   );
 }

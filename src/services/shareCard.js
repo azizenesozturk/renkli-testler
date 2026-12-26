@@ -67,7 +67,10 @@ export async function createShareCard({ title, name, comment, rows, color }) {
   );
 
   ctx.fillStyle = INK;
-  const nameEnd = drawLines(ctx, fitText(ctx, name, TITLE_FONT, comment ? 128 : 152, 900), 860);
+  // İki satıra inen uzun adlar küçülür, yoksa alttaki yazı kutudan taşar
+  let nameText = fitText(ctx, name, TITLE_FONT, comment ? 128 : 152, 900);
+  if (comment && nameText.lines.length > 1) nameText = fitText(ctx, name, TITLE_FONT, 100, 900);
+  const nameEnd = drawLines(ctx, nameText, 860);
   if (comment) drawLines(ctx, fitText(ctx, comment, TEXT_FONT, 46, 860), nameEnd + 16);
 
   ctx.fillStyle = '#FCEFCD';

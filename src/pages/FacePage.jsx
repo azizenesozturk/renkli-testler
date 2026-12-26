@@ -10,6 +10,7 @@ import { addFound, characterItems, countryItems, groupOf, pickResult } from '../
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
 import ShareButton from '../components/common/ShareButton';
+import CollectionPicture from '../components/Face/CollectionPicture';
 import FaceCamera from '../components/Face/FaceCamera';
 
 const problems = {
@@ -260,7 +261,7 @@ function CollectionGroup({ face, items, found }) {
           const isFound = found.includes(item.id);
           return (
             <li key={item.id} className={`pixel-box ${isFound ? '' : 'is-dark'}`}>
-              <PixelPicture rows={item.rows} className={isFound ? undefined : 'is-shadow'} />
+              <CollectionPicture rows={item.rows} isShadow={!isFound} />
               <strong>{isFound ? item.name : '???'}</strong>
             </li>
           );

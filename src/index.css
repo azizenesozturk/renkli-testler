@@ -985,14 +985,19 @@ button.pixel-box:active {
   text-align: center;
 }
 
-.collection svg {
+.collection canvas {
   width: 64px;
   height: 64px;
   margin-bottom: 4px;
+  image-rendering: pixelated;
 }
 
-.collection .is-shadow path {
-  fill: var(--color-ink);
+/* "Türkmenistan" 360 px ekranda karta sığsın */
+.collection strong {
+  max-width: 100%;
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  overflow-wrap: break-word;
 }
 
 .picker {
@@ -1068,6 +1073,11 @@ button.pixel-box:active {
 @media (min-width: 720px) {
   .collection {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .collection strong {
+    font-size: 15px;
+    letter-spacing: normal;
   }
 
   .history-list {

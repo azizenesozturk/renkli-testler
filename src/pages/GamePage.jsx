@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
 import { pictures } from '../data/pictures';
@@ -29,20 +29,10 @@ export default function GamePage() {
   const [roundResult, setRoundResult] = useState(null);
   const [penalty, setPenalty] = useState('');
 
-  const timerRef = useRef(null);
   // Sıra listeye göre döner: bu turda tahmin eden, sonraki turda anlatır
   const nextPlayerIndex = (currentPlayerIndex + 1) % players.length;
   const guesserName = players[nextPlayerIndex];
   const openTopics = wordLists.filter((list) => unusedWords(list, usedWords).length > 0);
-
-  useEffect(() => {
-    if (timerRunning && timeLeft > 0) {
-      timerRef.current = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
-    } else if (timerRunning && timeLeft === 0) {
-      handleTimeUp();
-    }
-    return () => clearTimeout(timerRef.current);
-  }, [timerRunning, timeLeft]);
 
   function addPlayer() {
     if (!newPlayerName.trim()) return;
@@ -98,6 +88,16 @@ export default function GamePage() {
     setPenalty(getRandomPenalty());
     setRoundResult('timeUp');
   }
+
+  // Son saniye ile turun bitişi aynı adımda olur: 00:00'da basılabilecek düğme kalmaz
+  useEffect(() => {
+    if (!timerRunning) return;
+    const timer = setTimeout(() => {
+      setTimeLeft(timeLeft - 1);
+      if (timeLeft === 1) handleTimeUp();
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [timerRunning, timeLeft]);
 
   function handleGiveUp() {
     setTimerRunning(false);

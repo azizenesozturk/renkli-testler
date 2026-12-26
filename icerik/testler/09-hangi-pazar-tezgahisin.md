@@ -4,21 +4,27 @@ simge: basket
 ## Sonuçlar
 
 ### Karpuzcu
+simge: karpuz
 Kendine güvenin tam, herkese içini göstermeye hazırsın. Sana vurup ses dinleyenler oluyor, alıştın. "Kesmece bu, kesmece!" senin özgeçmişinin tamamı.
 
 ### Peynirci
+simge: peynir
 Senden kimse eli boş, karnı da aç ayrılmıyor. "Bir de şunun tadına bak" diye diye insanlara öğle yemeği yedirdin. Olgunlaştıkça değerin artıyor, kokun da.
 
 ### Çorapçı
+simge: coraplar
 Üç al iki öde, dört al, beşincisi de benden. Kimse seni aramıyor ama gören duruyor, duran alıyor. Bütün mahallenin ayağı sıcaksa sayende.
 
 ### Turşucu
+simge: tursu
 İlk tanışmada yüz ekşittiriyorsun, sonra bağımlılık yapıyorsun. Her şeyi kavanoza koyup saklayabilirsin, tartışmalar dahil. Limonla mı sirkeyle mi kavgasında gözünü bile kırpmıyorsun.
 
 ### Limoncu
+simge: limon
 Tezgâhın küçük, sesin üç sokak öteden duyuluyor. Çorbaya, balığa, çaya, sohbete, her şeye yetişiyorsun. Kimse yalnızca senin için gelmiyor ama kimse sensiz de dönmüyor.
 
 ### Ne Alırsan On Lira
+simge: onLira
 Tezgâhında tornavida, tarak, süzgeç ve gizemli bir kapak var. Ne işe yaradığını sen de bilmiyorsun, ama son iki tane kaldı. Hayata bakışın karışık, fiyatın net.
 
 ## Sorular

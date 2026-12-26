@@ -803,6 +803,43 @@ button.pixel-box:active {
   }
 }
 
+/* ---- Surat Yap ---- */
+
+/* 32x32 çizim: 192px'te her kare tam 6px olur */
+.result-stage.is-large {
+  width: 256px;
+  height: 224px;
+}
+
+.is-large .result-picture {
+  width: 192px;
+  height: 192px;
+}
+
+.character-kind {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.character-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+  padding: 0 4px;
+}
+
+.character-buttons .pixel-button {
+  flex-direction: column;
+  padding: 12px 4px;
+  font-size: 16px;
+}
+
+.character-buttons svg {
+  width: 64px;
+  height: 64px;
+}
+
 @media (min-width: 720px) {
   .history-list {
     grid-template-columns: 1fr 1fr;

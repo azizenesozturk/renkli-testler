@@ -8,10 +8,11 @@ function toRects(rows) {
 }
 
 // Süs resmidir, adı yanında yazdığı için ekran okuyucudan gizlenir. Büyüyünce bulanıklaşmaz.
-export default function PixelPicture({ name, className }) {
+// "name" pictures.js içindeki bir resmi seçer; başka bir çizim için doğrudan "rows" verilir.
+export default function PixelPicture({ name, rows = pictures[name].rows, className }) {
   return (
-    <svg className={className} viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
-      {toRects(pictures[name].rows).map((rect) => (
+    <svg className={className} viewBox={`0 0 ${rows.length} ${rows.length}`} shapeRendering="crispEdges" aria-hidden="true">
+      {toRects(rows).map((rect) => (
         <rect key={`${rect.x}-${rect.y}`} height="1" {...rect} />
       ))}
     </svg>

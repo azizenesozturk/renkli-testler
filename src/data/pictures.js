@@ -3,6 +3,7 @@
 export const palette = {
   k: '#17232B', w: '#FFFFFF', x: '#93A4B3', r: '#E5383B', d: '#A81E35', o: '#FF8A1F', y: '#FFD93D',
   g: '#2FA866', l: '#A6EB6C', b: '#2E7FD9', s: '#A5E3FF', v: '#7447C4', n: '#8B5A2B', t: '#DDA765', a: '#C8401E',
+  p: '#FF9EB5', z: '#66788A', m: '#FFB23E', q: '#3E5162', u: '#1F8450', e: '#6E4520',
 };
 
 export const pictures = {

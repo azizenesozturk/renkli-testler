@@ -4,21 +4,27 @@ simge: pizza
 ## Sonuçlar
 
 ### Kahvaltı Profesörü
+simge: kahvalti
 IQ'n tam 7 zeytin, 2 dilim peynir. Serpme kahvaltıyı masaya sığdırman mühendislik fakültelerinde ders olarak okutulmalı. Bu ölçümü hiçbir bilim insanı onaylamadı, çünkü hepsi kahvaltıdaydı.
 
 ### Sos Mühendisi
+simge: soslar
 IQ'n 3 paket ketçap, 1 paket mayonez. Hangi yemeğin hangi sosla kurtulacağını saniyeler içinde hesaplıyorsun. Çekmecendeki açılmamış sos paketleri ülke ekonomisine yön verebilir.
 
 ### Dolap Dedektifi
+simge: dolapDedektifi
 IQ'n gece 02.00'de dolap ışığı kadar parlak. Kapağı sekiz kez açıp her seferinde yeni bir şey çıkmasını bekledin, dokuzuncuda haklı çıktın. O kutunun içindekini bilen tek kişi sensin, lütfen yetkililere bildir.
 
 ### Tatlı Filozofu
+simge: baklava
 IQ'n 1 tepsi baklava, köşesinden eksik. "Tatlı için ayrı mide var" teorinle tıp dünyasını sarstın. Sıradaki eserin "Bir Dilim Daha: Varlık ve Hiçlik" merakla bekleniyor.
 
 ### Baharat Kâşifi
+simge: baharat
 IQ'n ölçülemedi, cihaz hapşırdı. "Acı değil bu" dedikten sonra on dakika konuşamaman bilime büyük katkı. Kâşif ruhun harika, yanında ayran taşı.
 
 ### Makarna Stratejisti
+simge: makarna
 IQ'n bir tencere: iki kişilik diye başladın, on iki kişilik oldu. Ay sonunu tek malzemeyle getirme planların askerî okullarda inceleniyor. Süzerken yarısını lavaboya kaptırman da planın bir parçasıydı, eminiz.
 
 ## Sorular

@@ -4,21 +4,27 @@ simge: key
 ## Sonuçlar
 
 ### Çorabın Teki
+simge: corapTeki
 Makineye iki kişi girdiniz, tek çıktın ve o gün hakkında konuşmuyorsun. Özgürlüğü seçtin, şimdi muhtemelen kaloriferin arkasındasın. Eşin hâlâ çekmecede, umutla bekliyor.
 
 ### Televizyon Kumandası
+simge: kumanda
 Üstüne oturmuşlar, seni arıyorlar. Kaybolduğunda bütün aile ilk kez bir araya gelip aynı şey için çalışıyor. Bulunduğun yer hep aynı, yine de her seferinde şaşırıyorlar.
 
 ### Evin Anahtarı
+simge: anahtar
 Tam çıkarken ortadan kaybolmak senin sanatın. Çantanın dibinde şıkırdıyorsun ama elini sokana hiç denk gelmiyorsun. Önemli olduğunu biliyorsun ve bunu kullanıyorsun.
 
 ### Tükenmez Kalem
+simge: kalem
 Birine iki dakikalığına gittin, bir daha dönmedin. Şu an yedinci sahibinlesin, hepsinin adresini yazdın. Lazım olduğunda yoksun, olmadığında cebin dibini boyuyorsun.
 
 ### Saklama Kabının Kapağı
+simge: kapak
 Kutun burada, sen yoksun. Dolapta senden on dört tane var, hiçbiri uymuyor. Bir gün çıkıp geldiğinde ise kutunu atmış olacaklar, hayat böyle.
 
 ### Şemsiye
+simge: semsiye
 Seni hep güneşli günde hatırlıyorlar, yağmurda otobüstesin. Hayatının yarısı kafelerin girişinde geçti. Yeni birinin elinde mutlusun, rüzgârda ters dönmen de duygusallıktan.
 
 ## Sorular

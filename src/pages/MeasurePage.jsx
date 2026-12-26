@@ -120,7 +120,7 @@ export default function MeasurePage() {
       audioRef.current = new AudioContext();
       videoRef.current.srcObject = streamRef.current;
       await videoRef.current.play();
-      const reader = await loadFaceReader('VIDEO');
+      const reader = await loadFaceReader('VIDEO', (percent) => setStep({ phase: 'loading', percent }));
 
       const done = [];
       for (const character of characters) {
@@ -167,7 +167,7 @@ export default function MeasurePage() {
   const { phase, character, tryNumber, count, message } = step;
   const isRunning = !['start', 'done', 'error'].includes(phase);
   const title = {
-    loading: 'Kamera ve surat okuyucu açılıyor…',
+    loading: step.percent == null ? 'Kamera ve surat okuyucu açılıyor…' : `Surat okuyucu iniyor, %${step.percent}`,
     ready: 'Sıradaki surat',
     neutral: 'Normal dur, kameraya bak',
     count: `Hazırlan: ${count}`,

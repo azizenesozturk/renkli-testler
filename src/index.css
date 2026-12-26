@@ -875,6 +875,17 @@ button.pixel-box:active {
   font-size: 16px;
 }
 
+/* Alttaki iki satır bitişik dursun, yüzde yazısı öne çıksın */
+.photo-box p + p {
+  margin-top: 4px;
+}
+
+.photo-box .download-text {
+  color: var(--color-cream);
+  font-size: 17px;
+  font-weight: 600;
+}
+
 /* Dosya kutusu görünmez ama klavyeyle seçilebilir */
 .photo-box label {
   position: relative;

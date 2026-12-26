@@ -48,8 +48,8 @@ export default function HomePage() {
             <PixelPicture name={item.picture} className="feature-picture" />
           </Link>
         ))}
-        {/* Surat Yap bitene kadar yalnızca yerelde görünür */}
-        {import.meta.env.OLCUM && (
+        {/* Açma kapama ayarı: vite.config.js içindeki SURAT_YAP_ACIK */}
+        {import.meta.env.SURAT_YAP && (
           <Link to="/surat-yap" className="pixel-box feature-card" style={{ '--color': characters[0].color }}>
             <span>
               <span className="feature-title">Surat Yap</span>

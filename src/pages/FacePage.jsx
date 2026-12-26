@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
 import { characters } from '../data/characters';
 import { getFoundCharacters, saveFoundCharacter } from '../services/collectionService';
-import { readPhoto } from '../services/faceReader';
+import { loadFaceReader, readPhoto } from '../services/faceReader';
 import { findCharacterInPhoto } from '../services/faceRules';
 import { withCountPossessive } from '../services/turkish';
 import Icon from '../components/common/Icon';
@@ -14,6 +14,8 @@ const photoProblems = {
   none: 'Fotoğrafta yüz bulamadım. Yüzünün yakından ve karşıdan göründüğü bir fotoğraf seç.',
   many: 'Fotoğrafta birden fazla yüz var. Yalnız olduğun bir fotoğraf seç.',
   unreadable: 'Bu dosya açılamadı. Başka bir fotoğraf seç.',
+  offline: 'İnternetin yetmedi, tekrar dene.',
+  missing: 'Surat okuyucu sitede bulunamadı. Sayfayı yenileyip tekrar dene.',
   reader: 'Bu telefon surat okuyamadı. Karakterini aşağıdan kendin seç.',
 };
 
@@ -28,6 +30,8 @@ export default function FacePage() {
   const [found, setFound] = useState(getFoundCharacters);
   const [isNew, setIsNew] = useState(false);
   const [isReading, setIsReading] = useState(false);
+  // Surat okuyucu inerken yüzde, inmiyorken null
+  const [progress, setProgress] = useState(null);
   const [error, setError] = useState('');
   // Karakterleri önceden göstermesin diye elle seçme yalnızca surat okunamayınca çıkar
   const [needsPicker, setNeedsPicker] = useState(import.meta.env.OLCUM);
@@ -41,6 +45,16 @@ export default function FacePage() {
     window.scrollTo(0, 0);
   }
 
+  // Surat okuyucu ancak bu düğmeye basınca inmeye başlar; fotoğraf seçilirken zaman kazandırır
+  async function handleOpenPicker() {
+    try {
+      await loadFaceReader('IMAGE', setProgress);
+    } catch (err) {
+      console.error('Surat okuyucu hazırlanamadı:', err);
+      setError(photoProblems[err.problem ?? 'reader']);
+    }
+  }
+
   async function handlePhoto(event) {
     const file = event.target.files[0];
     event.target.value = '';
@@ -49,7 +63,7 @@ export default function FacePage() {
     setIsReading(true);
     setError('');
     setCharacter(null);
-    const { problem, values } = await readPhoto(file);
+    const { problem, values } = await readPhoto(file, setProgress);
     setIsReading(false);
     if (problem) {
       setError(photoProblems[problem]);
@@ -107,9 +121,12 @@ export default function FacePage() {
       <div className="photo-box">
         {error && <p className="error-text" role="alert">{error}</p>}
         <label className={`pixel-box pixel-button is-wide ${character ? 'is-dark' : ''}`}>
-          {isReading ? 'Suratına bakıyorum…' : character ? 'Başka fotoğraf seç' : 'Fotoğraf seç'}
-          <input type="file" accept="image/*" onChange={handlePhoto} disabled={isReading} />
+          {isReading ? (progress === null ? 'Suratına bakıyorum…' : 'Fotoğrafın hazır, bekle…') : character ? 'Başka fotoğraf seç' : 'Fotoğraf seç'}
+          <input type="file" accept="image/*" onClick={handleOpenPicker} onChange={handlePhoto} disabled={isReading} />
         </label>
+        {progress === null
+          ? <p>İlk seferde yaklaşık 7 MB iner.</p>
+          : <p className="download-text">Surat okuyucu iniyor, %{progress}</p>}
         <p>Yüzün karşıdan görünsün. Fotoğrafın telefonundan çıkmaz.</p>
       </div>
 

@@ -4,21 +4,27 @@ simge: tv
 ## Sonuçlar
 
 ### Kapı Dinleyen Komşu
+simge: kapiDinleyen
 Şeker istemeye geldin, üç sırla döndün. Senin olmadığın bölümde konu ilerlemiyor, çünkü kimse kimseye bir şey anlatamıyor. Elindeki bardak çay için değil, duvar için.
 
 ### Sır Tutamayan Dost
+simge: sirTutamayan
 "Bunu kimseye söyleme" cümlesi sende alarm etkisi yapıyor. Üçüncü dakikada öğrendin, dördüncü dakikada bütün mahalle biliyordu. Senaristler seni çok seviyor, on bölümlük işi tek sahnede hallediyorsun.
 
 ### Öldü Sanılıp Dönen
+simge: olduSanilip
 Herkes yasını tuttu, sen kapıda belirdin ve gök gürledi. Nerede olduğunu açıklaman altı bölüm sürecek. Pilavın soğumuş, ama tabağını kaldırmamışlar.
 
 ### Holdingin Gizli Vârisi
+simge: gizliVaris
 Yıllarca servis beklerken meğer servis şirketi seninmiş. Omzundaki doğum lekesi avukatları harekete geçirdi. İlk icraatın yemekhaneye ikinci tatlıyı koymak oldu, hisseler uçtu.
 
 ### Camdan Bakan Dertli
+simge: camdanBakan
 Yağmur yağmadan konuşamıyorsun, yağmur makinesi de hep senin yüzünden bozuluyor. Bir bakışın iki dakika, bir "yok bir şey" deyişin beş dakika sürüyor. Aslında yalnızca ne yemek yapsan diye düşünüyordun.
 
 ### Sofrayı Kuran Bilge
+simge: sofraBilgesi
 Dünya yıkılsa önce çorbayı ocağa koyuyorsun. Kimin derdi varsa mutfağa geliyor, tabağı bitmeden de kalkamıyor. Son bölümde herkesi barıştıracak olan sensin, menüde dolma var.
 
 ## Sorular

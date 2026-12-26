@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
-import { characters } from '../data/characters';
+import { characterItems } from '../services/faceGames';
 import { cameraMessage, collectFrames, openCamera, stopCamera, wait } from '../services/faceCamera';
 import { loadFaceReader } from '../services/faceReader';
 import { findCharacter, medianOf } from '../services/faceRules';
@@ -26,6 +26,8 @@ const instructions = {
   cakil: 'Çeneni yukarı kaldır.',
   tas: 'Hiçbir şey yapma, boş boş bak.',
 };
+// Her suratı kendi adını taşıyan ilk karakteri temsil eder
+const characters = characterItems.filter((item) => item.id === item.face);
 const nameOf = (id) => characters.find((item) => item.id === id).name;
 const round = (values) => Object.fromEntries(Object.entries(values).map(([key, value]) => [key, Number(value.toFixed(3))]));
 

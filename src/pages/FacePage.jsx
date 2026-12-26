@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { colors } from '../data/colors';
-import { characters } from '../data/characters';
-import { countries } from '../data/countries';
+import { faces } from '../data/faces';
 import { pictures } from '../data/pictures';
 import { getFound, saveFound } from '../services/collectionService';
 import { loadFaceReader, readPhoto } from '../services/faceReader';
 import { findCharacterInPhoto } from '../services/faceRules';
-import { withCountPossessive } from '../services/turkish';
+import { addFound, characterItems, countryItems, groupOf, pickResult } from '../services/faceGames';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
 import ShareButton from '../components/common/ShareButton';
@@ -26,38 +25,30 @@ const problems = {
 // Adresteki ?oyun= değeri hangisinin açılacağını söyler.
 const games = {
   karakter: {
-    items: characters,
-    color: characters[0].color,
+    items: characterItems,
+    color: faces[0].color,
     title: 'Surat Yap',
     lead: 'Suratını yap, karakterin çıksın.',
     shareTitle: 'Surat Yap',
     newText: 'Yeni karakter buldun!',
     pickText: 'Karakterini kendin seç',
-    noneText: '12 karakterden henüz hiçbirini bulmadın',
-    allText: '12 karakterin hepsini buldun!',
-    someText: '12 karakterden',
+    countText: 'karakter buldun',
+    allText: 'Bütün karakterleri buldun!',
     next: { to: '/test/hangi-ulkeye-ait-olmalisin', text: 'Peki hangi ülkeye aitsin?' },
   },
   ulke: {
-    items: countries,
+    items: countryItems,
     color: pictures.world.color,
     title: 'Suratın seni nereye gönderiyor?',
     lead: 'Suratını yap, biletin kesilsin. Yalnızca ifadene bakılır, nereli olduğun tahmin edilmez.',
     shareTitle: 'Suratın seni nereye gönderiyor?',
     newText: 'Yeni ülke buldun!',
     pickText: 'Ülkeni kendin seç',
-    noneText: '12 ülkeden henüz hiçbirini bulmadın',
-    allText: '12 ülkenin hepsini buldun!',
-    someText: '12 ülkeden',
+    countText: 'ülke buldun',
+    allText: 'Bütün ülkeleri buldun!',
     next: { to: '/surat-yap?oyun=karakter', text: 'Karakterimi bul' },
   },
 };
-
-function countText(game, count) {
-  if (count === 0) return game.noneText;
-  if (count === game.items.length) return game.allText;
-  return `${game.someText} ${withCountPossessive(count)} buldun`;
-}
 
 export default function FacePage() {
   const [params] = useSearchParams();
@@ -80,7 +71,7 @@ function GameChoice() {
             <span className="feature-title">Karakterimi bul</span>
             <span className="feature-text">Suratın hangi karakter?</span>
           </span>
-          <PixelPicture rows={characters[0].rows} className="feature-picture" />
+          <PixelPicture rows={characterItems[0].rows} className="feature-picture" />
         </Link>
         <Link to="/surat-yap?oyun=ulke" className="pixel-box feature-card" style={{ '--color': games.ulke.color }}>
           <span>
@@ -99,7 +90,7 @@ function FaceGame({ gameId }) {
   const game = games[gameId];
   // Çıkan sonuç: karakter ya da ülke
   const [result, setResult] = useState(null);
-  const [found, setFound] = useState(() => getFound(gameId));
+  const [found, setFound] = useState(() => getFound(gameId, game.items));
   const [isNew, setIsNew] = useState(false);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isReading, setIsReading] = useState(false);
@@ -133,15 +124,18 @@ function FaceGame({ gameId }) {
     if (problem === 'reader') setIsPickerOpen(true);
   }
 
-  function handleFound(id) {
+  // Okuyucu suratı verir, sonuç o suratın grubundan seçilir
+  function handleFound(face) {
+    const item = pickResult(game.items, face, found);
+    const nextFound = addFound(found, item.id);
     setIsCameraOpen(false);
     setNeedsPicker(import.meta.env.OLCUM);
-    setResult(game.items.find((item) => item.id === id));
-    setIsNew(!found.includes(id));
-    setFound(characters.map((item) => item.id).filter((other) => other === id || found.includes(other)));
+    setResult(item);
+    setIsNew(!found.includes(item.id));
+    setFound(nextFound);
     window.scrollTo(0, 0);
     try {
-      saveFound(gameId, id);
+      saveFound(gameId, nextFound);
     } catch (err) {
       console.error(err);
       setError('Sonucun bu cihaza kaydedilemedi, sayfayı kapatınca koleksiyondan silinir.');
@@ -226,19 +220,12 @@ function FaceGame({ gameId }) {
       </div>
 
       <h2 className="home-heading">Koleksiyon</h2>
-      <p className="screen-lead">{countText(game, found.length)}</p>
-      <ul className="collection">
-        {game.items.map((item) => {
-          const isFound = found.includes(item.id);
-          return (
-            <li key={item.id} className={`pixel-box ${isFound ? '' : 'is-dark'}`} style={isFound ? { '--color': item.color } : undefined}>
-              <PixelPicture rows={item.rows} className={isFound ? undefined : 'is-shadow'} />
-              <strong>{isFound ? item.name : '???'}</strong>
-              {!isFound && <span>{item.hint}</span>}
-            </li>
-          );
-        })}
-      </ul>
+      <p className="collection-total">
+        <strong>{found.length}/{game.items.length}</strong> {found.length === game.items.length ? game.allText : game.countText}
+      </p>
+      {faces.map((face) => (
+        <CollectionGroup key={face.id} face={face} items={groupOf(game.items, face.id)} found={found} />
+      ))}
 
       {needsPicker && (
         <details className="picker" open={isPickerOpen} onToggle={(event) => setIsPickerOpen(event.currentTarget.open)}>
@@ -260,5 +247,25 @@ function FaceGame({ gameId }) {
         </details>
       )}
     </div>
+  );
+}
+
+function CollectionGroup({ face, items, found }) {
+  const count = items.filter((item) => found.includes(item.id)).length;
+  return (
+    <section className="collection-group" style={{ '--color': face.color }}>
+      <h3>{face.hint} <span>{count}/{items.length}</span></h3>
+      <ul className="collection">
+        {items.map((item) => {
+          const isFound = found.includes(item.id);
+          return (
+            <li key={item.id} className={`pixel-box ${isFound ? '' : 'is-dark'}`}>
+              <PixelPicture rows={item.rows} className={isFound ? undefined : 'is-shadow'} />
+              <strong>{isFound ? item.name : '???'}</strong>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

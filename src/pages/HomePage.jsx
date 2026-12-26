@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
 import { pictures } from '../data/pictures';
-import { characters } from '../data/characters';
+import { faces } from '../data/faces';
+import { kikirRows } from '../data/kikirPicture';
 import { tests } from '../services/content';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
@@ -50,12 +51,12 @@ export default function HomePage() {
         ))}
         {/* Açma kapama ayarı: vite.config.js içindeki SURAT_YAP_ACIK */}
         {import.meta.env.SURAT_YAP && (
-          <Link to="/surat-yap" className="pixel-box feature-card" style={{ '--color': characters[0].color }}>
+          <Link to="/surat-yap" className="pixel-box feature-card" style={{ '--color': faces[0].color }}>
             <span>
               <span className="feature-title">Surat Yap <span className="trial-badge">Deneme</span></span>
               <span className="feature-text">Karakterini bul ya da bir ülkeye uç</span>
             </span>
-            <PixelPicture rows={characters[0].rows} className="feature-picture" />
+            <PixelPicture rows={kikirRows} className="feature-picture" />
           </Link>
         )}
       </div>

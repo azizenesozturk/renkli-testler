@@ -934,6 +934,37 @@ button.pixel-box:active {
   outline-offset: 12px;
 }
 
+.collection-total {
+  margin-bottom: 32px;
+  color: var(--color-cream);
+  font-size: 18px;
+}
+
+.collection-total strong {
+  margin-right: 6px;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 44px;
+}
+
+/* Ekranda görünmeyen gruplar çizilmez, 100 kart telefonu yormaz */
+.collection-group {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+.collection-group h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: var(--color);
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
 .collection {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -960,7 +991,7 @@ button.pixel-box:active {
   margin-bottom: 4px;
 }
 
-.collection .is-shadow rect {
+.collection .is-shadow path {
   fill: var(--color-ink);
 }
 

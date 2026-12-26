@@ -1,10 +1,14 @@
 import { palette, pictures } from '../../data/pictures';
 
-// Yan yana aynı renkteki kareleri tek dikdörtgen yapar
-function toRects(rows) {
-  return rows.flatMap((row, y) =>
-    [...row.matchAll(/([a-z])\1*/g)].map((run) => ({ x: run.index, y, width: run[0].length, fill: palette[run[1]] }))
-  );
+// Aynı renkteki bütün kareleri tek çizgide toplar: 100 resimlik koleksiyon telefonda takılmasın
+function toPaths(rows) {
+  const paths = {};
+  rows.forEach((row, y) => {
+    for (const { 0: run, 1: letter, index } of row.matchAll(/([a-z])\1*/g)) {
+      paths[letter] = `${paths[letter] ?? ''}M${index} ${y}h${run.length}v1h-${run.length}z`;
+    }
+  });
+  return Object.entries(paths);
 }
 
 // Süs resmidir, adı yanında yazdığı için ekran okuyucudan gizlenir. Büyüyünce bulanıklaşmaz.
@@ -12,9 +16,7 @@ function toRects(rows) {
 export default function PixelPicture({ name, rows = pictures[name].rows, className }) {
   return (
     <svg className={className} viewBox={`0 0 ${rows.length} ${rows.length}`} shapeRendering="crispEdges" aria-hidden="true">
-      {toRects(rows).map((rect) => (
-        <rect key={`${rect.x}-${rect.y}`} height="1" {...rect} />
-      ))}
+      {toPaths(rows).map(([letter, d]) => <path key={letter} d={d} fill={palette[letter]} />)}
     </svg>
   );
 }

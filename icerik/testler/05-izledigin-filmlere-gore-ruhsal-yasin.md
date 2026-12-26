@@ -4,21 +4,27 @@ simge: film
 ## Sonuçlar
 
 ### 5 Yaş, Pelerinli
+simge: besYas
 Ruhun sırtına havlu bağlamış, koltuktan koltuğa uçuyor. Konuşan hayvan yoksa film sayılmaz, bu konuda tartışmaya kapalısın. Uyku saatin geldi ama bir bölüm daha izleyebilirsin.
 
 ### 16 Yaş, Kapı Çarpan
+simge: onAlti
 Ruhun odasına kapandı ve kimse onu anlamıyor. Her filmin müziği sanki senin için yazılmış. Yemeğe çağırınca "aç değilim" diyorsun, on dakika sonra dolabın önündesin.
 
 ### 28 Yaş, Kira Düşünen
+simge: yirmiSekiz
 Ruhun filmdeki evin güzelliğine değil, aylık giderine bakıyor. "Bu karakter kafede çalışıyor, o evi nasıl tutmuş?" diye üç kez sordun. Filmi beğendin ama aidat konusu açıkta kaldı.
 
 ### 45 Yaş, Battaniyeli
+simge: kirkBes
 Ruhun film seçmeye kırk dakika harcadı, jenerikte uyudu. "Gözümü dinlendiriyorum" cümlesinin yasal sahibisin. Aynı filmin ilk on dakikasını altı kez izledin ve her seferinde beğendin.
 
 ### 70 Yaş, Yorumcu
+simge: yetmis
 Ruhun ekrandakilere yol gösteriyor, onlar da nedense dinlemiyor. "Bu oyuncu öbür dizide de vardı" bilgisi senden sorulur. Film bitince "Eskiden daha güzel yapıyorlardı" dedin, film geçen hafta çıkmıştı.
 
 ### 900 Yaş, Kule Bekçisi
+simge: dokuzYuz
 Ruhun bir kulede oturuyor, elinde fener, önünde kalın bir kitap var. Üç saatten kısa filme "fragman" diyorsun. Kehanetlerin çoğu tutuyor, özellikle "mısır birazdan bitecek" olanı.
 
 ## Sorular

@@ -25,92 +25,21 @@ body {
   font-family: system-ui, -apple-system, sans-serif;
   min-height: 100vh;
 }
-/* ---- Ortak Bileşenler ---- */
-
-.container {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 32px 20px;
-}
-
-.card {
-  background-color: #26363F;
-  border-left: 4px solid var(--color-lilac);
-  border-radius: 12px;
-  padding: 20px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.card:hover {
-  transform: translateX(2px);
-}
-.card.static:hover {
-  transform: none;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 20px;
-  border-radius: 12px;
-  border: none;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.1s ease, opacity 0.15s ease;
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-primary {
-  background-color: var(--color-red);
-  color: var(--color-cream);
-}
-
-.btn-secondary {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: var(--color-cream);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
 
 .input {
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background-color: rgba(255, 255, 255, 0.06);
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 4px solid #6F8794;
+  border-radius: 0;
+  background-color: #17232B;
   color: var(--color-cream);
-  font-size: 16px;
+  font-size: 17px;
   outline: none;
 }
 
 .input::placeholder {
-  color: rgba(252, 239, 205, 0.4);
-}
-
-.input:focus {
-  border-color: var(--color-pink);
-}
-
-.title {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--color-cream);
-  letter-spacing: -0.5px;
-}
-
-.subtitle {
-  color: var(--color-light-blue);
-  font-size: 15px;
-  opacity: 0.85;
+  color: #A9B8C2;
 }
 
 /* Klavyeyle gezerken seçili öğe belli olsun */
@@ -121,7 +50,7 @@ button:focus-visible,
   outline-offset: 3px;
 }
 
-/* ---- Yeni görünüm (şimdilik ana sayfa ve sonuç ekranı) ---- */
+/* ---- Yazı tipi, renk ve kutular ---- */
 
 @font-face {
   font-family: 'Jersey 15';
@@ -190,6 +119,7 @@ button.pixel-box:active {
   align-items: center;
   gap: 8px;
   color: #7BA7AF;
+  text-decoration: none;
   font-size: 24px;
   font-weight: 800;
 }
@@ -204,7 +134,7 @@ button.pixel-box:active {
   gap: 8px;
   min-height: 44px;
   color: var(--color-cream);
-  font-size: 14px;
+  font-size: 15px;
   text-decoration: none;
 }
 
@@ -301,7 +231,7 @@ button.pixel-box:active {
   line-height: 1.15;
 }
 
-.result-back {
+.back-link {
   display: inline-flex;
   align-items: center;
   width: 44px;
@@ -379,9 +309,11 @@ button.pixel-box:active {
   font-size: 29px;
 }
 
-.result-error {
-  margin-bottom: 16px;
+.error-text {
+  margin-bottom: 20px;
   color: var(--color-pink);
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .result-list {
@@ -438,13 +370,430 @@ button.pixel-box:active {
   min-height: 52px;
   padding: 8px;
   border: none;
+  gap: 8px;
   font-size: 18px;
   font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
 }
 
-.pixel-button.is-quiet {
+.pixel-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.is-quiet {
   --color: var(--color-cream);
+}
+
+.is-good {
+  --color: #93DD62;
+}
+
+.is-dark {
+  --color: #344955;
+  color: var(--color-cream);
+}
+
+/* Kutunun köşe payı 4px, o yüzden iki yandan boşluklu */
+.is-wide {
+  width: calc(100% - 8px);
+  margin: 0 4px;
+}
+
+/* ---- Soru, oyun ve geçmiş ekranları ---- */
+
+.page.is-narrow {
+  max-width: 680px;
+}
+
+.screen-title,
+.question-test,
+.panel-title,
+.history-test {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.screen-title {
+  margin-bottom: 18px;
+  color: var(--color-cream);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.screen-lead {
+  margin-bottom: 24px;
+  color: var(--color-light-blue);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.screen-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.screen-head .screen-title {
+  margin-bottom: 8px;
+}
+
+.screen-head .screen-lead {
+  margin-bottom: 0;
+}
+
+.screen-picture {
+  flex: none;
+  width: 80px;
+  height: 80px;
+}
+
+.question-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.question-bar a,
+.question-bar button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.question-picture {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.question-test {
+  flex: 1;
+  color: var(--color);
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+.progress {
+  display: flex;
+  gap: 4px;
+}
+
+.progress span {
+  flex: 1;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.progress .is-done {
+  background-color: var(--color);
+}
+
+.question-count {
+  margin: 10px 0 20px;
+  color: var(--color-light-blue);
+  font-size: 15px;
+}
+
+.question-text {
+  margin-bottom: 28px;
+  color: var(--color-cream);
+  font-size: clamp(22px, 4.5vw, 28px);
+  line-height: 1.3;
+}
+
+.option-list {
+  display: grid;
+  gap: 24px;
+  padding: 0 4px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border: none;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option svg {
+  flex: none;
+}
+
+/* Seçilince şık testin rengine döner ve bir kez zıplar */
+.option.is-selected {
+  animation: chosen 0.24s steps(4);
+}
+
+@keyframes chosen {
+  50% { transform: translateY(-8px) scale(1.02); }
+}
+
+.player-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin: 0 4px 28px 0;
+}
+
+.player-form .pixel-button {
+  padding: 8px 18px;
+}
+
+.player-list {
+  display: grid;
+  gap: 24px;
+  margin: 0 4px 32px;
+  list-style: none;
+}
+
+.player-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 4px 14px;
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.delete-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.game-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.score-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 11px 0;
+  color: var(--color-light-blue);
+  font-size: 16px;
+}
+
+.end-button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid #6F8794;
+  background: none;
+  color: var(--color-cream);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-bottom: 28px;
+  font-size: 18px;
+}
+
+.turn strong {
+  color: var(--color);
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+  margin: 32px 4px 0;
+}
+
+.topic-grid .pixel-button {
+  font-size: 16px;
+}
+
+.panel {
+  margin: 0 4px 34px;
+  padding: 24px 16px 30px;
+  text-align: center;
+}
+
+.panel-picture {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 14px;
+}
+
+.panel-title {
+  margin-bottom: 16px;
+  font-size: clamp(42px, 9vw, 56px);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.panel-text,
+.penalty {
+  margin-bottom: 24px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.penalty {
+  padding: 16px;
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.mode-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  background-color: var(--color-cream);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chip-label {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  list-style: none;
+}
+
+.chips li {
+  padding: 6px 12px;
+  background-color: var(--color-cream);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chips .is-forbidden {
+  background-color: var(--color-red);
+  color: #FFFFFF;
+}
+
+.timer {
+  margin-bottom: 26px;
+  padding: 10px 14px 14px;
+}
+
+.timer p {
+  margin-bottom: 6px;
+  font-size: 52px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.timer-bar {
+  height: 12px;
+  background-color: rgba(23, 35, 43, 0.2);
+}
+
+.timer-bar div {
+  height: 100%;
+  background-color: currentColor;
+  transition: width 1s linear;
+}
+
+/* Son 10 saniye */
+.timer.is-hurry {
+  background-color: var(--color-ink);
+  color: #FFD93D;
+}
+
+.timer.is-hurry .timer-bar {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.panel-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 0 4px;
+}
+
+.score-list {
+  list-style: none;
+}
+
+.score-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.score-list li:nth-child(odd) {
+  background-color: rgba(23, 35, 43, 0.12);
+}
+
+.history-list {
+  display: grid;
+  gap: 28px;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.history-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px 12px 12px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.history-picture {
+  width: 56px;
+  height: 56px;
+}
+
+.history-test {
+  margin-bottom: 4px;
+  font-size: 22px;
+  line-height: 1.05;
 }
 
 @media (hover: hover) {
@@ -455,6 +804,11 @@ button.pixel-box:active {
 }
 
 @media (min-width: 720px) {
+  .history-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 28px;
+  }
+
   .feature-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -493,8 +847,13 @@ button.pixel-box:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .result-picture {
+  .result-picture,
+  .option.is-selected {
     animation: none;
+  }
+
+  .timer-bar div {
+    transition: none;
   }
 
   a.pixel-box,

@@ -16,10 +16,10 @@ export default function HomePage() {
   return (
     <div className="page">
       <header className="home-header">
-        <div className="home-brand">
+        <a href="https://denden.vercel.app" className="home-brand">
           <img src="/logo.png" alt="" width="56" height="56" />
           <span>DenDen</span>
-        </div>
+        </a>
         <Link to="/gecmis" className="home-history">
           <Icon name="history" color={colors.cream} />
           Geçmiş Testler

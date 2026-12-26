@@ -2,8 +2,11 @@ import { Link } from 'react-router-dom';
 import OptionButton from './OptionButton';
 import { colors } from '../../data/colors';
 import Icon from '../common/Icon';
+import PixelPicture from '../common/PixelPicture';
 
 export default function QuestionCard({
+  title,
+  picture,
   question,
   options,
   selectedIndex,
@@ -13,47 +16,34 @@ export default function QuestionCard({
   totalQuestions,
 }) {
   return (
-    <div>
-      {/* Üst satır: önceki soru + ilerleme + testten çık */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-        {currentNumber > 1 && (
-          <button
-            onClick={onGoBack}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px', display: 'flex' }}
-            title="Önceki soru"
-            aria-label="Önceki soru"
-          >
-            <Icon name="back" color={colors.lightBlue} size={22} />
+    <>
+      <div className="question-bar">
+        {currentNumber > 1 ? (
+          <button onClick={onGoBack} title="Önceki soru" aria-label="Önceki soru">
+            <Icon name="back" color={colors.cream} size={28} />
           </button>
+        ) : (
+          <PixelPicture name={picture} className="question-picture" />
         )}
-        <div style={{ flex: 1, height: '8px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '4px', overflow: 'hidden' }}>
-          <div
-            style={{
-              width: `${(currentNumber / totalQuestions) * 100}%`,
-              height: '100%',
-              backgroundColor: colors.red,
-              transition: 'width 0.3s ease',
-            }}
-          />
-        </div>
-        <Link to="/" title="Testten çık" aria-label="Testten çık" style={{ display: 'flex', padding: '4px' }}>
-          <Icon name="close" color={colors.lightBlue} size={22} />
+        <h1 className="question-test">{title}</h1>
+        <Link to="/" title="Testten çık" aria-label="Testten çık">
+          <Icon name="close" color={colors.cream} size={28} />
         </Link>
       </div>
-      <p className="subtitle" style={{ marginBottom: '20px' }}>
-        Soru {currentNumber} / {totalQuestions}
-      </p>
 
-      {/* Soru metni */}
-      <h2 style={{ color: colors.cream, marginBottom: '24px', fontSize: '22px', fontWeight: 700 }}>
-        {question}
-      </h2>
+      <div className="progress" aria-hidden="true">
+        {Array.from({ length: totalQuestions }, (_, i) => (
+          <span key={i} className={i < currentNumber ? 'is-done' : undefined} />
+        ))}
+      </div>
+      <p className="question-count">Soru {currentNumber} / {totalQuestions}</p>
 
-      {/* Şıklar */}
-      <div>
+      <h2 className="question-text">{question}</h2>
+
+      <div className="option-list">
         {options.map((option, index) => (
           <OptionButton
-            key={index}
+            key={option.text}
             text={option.text}
             index={index}
             isSelected={selectedIndex === index}
@@ -61,6 +51,6 @@ export default function QuestionCard({
           />
         ))}
       </div>
-    </div>
+    </>
   );
 }

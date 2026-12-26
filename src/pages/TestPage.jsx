@@ -22,10 +22,10 @@ export default function TestPage() {
 
   if (!test) {
     return (
-      <div className="container">
-        <h1 className="title" style={{ marginBottom: '6px' }}>Böyle bir test yok</h1>
-        <p className="subtitle" style={{ marginBottom: '24px' }}>Adres yanlış yazılmış ya da test kaldırılmış olabilir.</p>
-        <Link to="/" className="btn btn-primary" style={{ textDecoration: 'none' }}>Ana sayfaya dön</Link>
+      <div className="page is-narrow">
+        <h1 className="screen-title">Böyle bir test yok</h1>
+        <p className="screen-lead">Adres yanlış yazılmış ya da test kaldırılmış olabilir.</p>
+        <Link to="/" className="pixel-box pixel-button is-quiet is-wide">Ana sayfaya dön</Link>
       </div>
     );
   }
@@ -87,7 +87,7 @@ function TestRunner({ test }) {
   if (result) {
     return (
       <div className="page result" style={{ '--color': pictures[test.icon].color }}>
-        <Link to="/" aria-label="Ana sayfaya dön" className="result-back">
+        <Link to="/" aria-label="Ana sayfaya dön" className="back-link">
           <Icon name="back" color={colors.cream} size={28} />
         </Link>
 
@@ -102,7 +102,7 @@ function TestRunner({ test }) {
           </section>
 
           <div>
-            {saveError && <p className="result-error">{saveError}</p>}
+            {saveError && <p className="error-text">{saveError}</p>}
             <h2 className="result-heading">Sende ne kadar var?</h2>
             <ul className="result-list">
               {result.percentages.map(({ name, percentage }) => (
@@ -128,9 +128,10 @@ function TestRunner({ test }) {
   // ------- TEST DEVAM EDİYOR -------
   const currentQuestion = questions[currentIndex];
   return (
-    <div className="container">
-      <p style={{ color: colors.cream, fontWeight: 700, marginBottom: '14px' }}>{test.title}</p>
+    <div className="page is-narrow" style={{ '--color': pictures[test.icon].color }}>
       <QuestionCard
+        title={test.title}
+        picture={test.icon}
         question={currentQuestion.question}
         options={currentQuestion.options}
         selectedIndex={answers[currentIndex]}

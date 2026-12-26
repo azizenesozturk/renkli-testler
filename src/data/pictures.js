@@ -76,4 +76,9 @@ export const pictures = {
     'kwwwwvvwwvvwwwwk', 'kwwwwwwwwvvwwwwk', 'kwwwwwwwvvwwwwwk', 'kwwwwwwvvwwwwwwk',
     'kwwwwwwvvwwwwwwk', 'kwwwwwwwwwwwwwwk', 'kwwwwwwvvwwwwwwk', '.kwwwwwwwwwwwwk.',
     '..kkkkwwwkkkkk..', '.....kwwk.......', '.....kwk........', '.....kk.........'] },
+  trophy: { color: '#FFD84D', rows: [
+    '................', '...kkkkkkkkkk...', '.kkkyyyyyyyykkk.', '.k.kywyyyyyyk.k.',
+    '.k.kywyyyyyyk.k.', '.kkkywyyyyyykkk.', '...kyyyyyyook...', '....kyyyyook....',
+    '.....kyyook.....', '......kyok......', '......kyok......', '.....kyyook.....',
+    '....kkkkkkkk....', '....knnnnnnk....', '....kkkkkkkk....', '................'] },
 };

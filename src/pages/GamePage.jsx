@@ -1,13 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
+import { pictures } from '../data/pictures';
 import { wordLists } from '../services/content';
 import { drawWord, pick, unusedWords } from '../services/words';
 import { getRandomPenalty } from '../data/penalties';
 import { withDative } from '../services/turkish';
 import Icon from '../components/common/Icon';
+import PixelPicture from '../components/common/PixelPicture';
 
 const ROUND_SECONDS = 60;
+const gameStyle = { '--color': pictures.game.color };
 
 export default function GamePage() {
   const [players, setPlayers] = useState([]);
@@ -137,39 +140,21 @@ export default function GamePage() {
     const isTie = sortedPlayers.length > 1 && scores[sortedPlayers[0]] === scores[sortedPlayers[1]];
 
     return (
-      <div className="container" style={{ textAlign: 'center' }}>
-        <h1 className="title" style={{ marginBottom: '6px' }}>
-          {isTie ? 'Berabere!' : `${winner} Kazandı!`}
-        </h1>
-        <p className="subtitle" style={{ marginBottom: '30px' }}>
-          Oyun sona erdi, işte son skorlar:
-        </p>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '30px' }}>
-          {sortedPlayers.map((p, i) => (
-            <div
-              key={p}
-              className="card"
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                borderLeftColor: i === 0 && !isTie ? colors.neonGreen : colors.lilac,
-              }}
-            >
-              <span style={{ color: colors.cream, fontWeight: i === 0 ? 700 : 400, fontSize: '16px' }}>
-                {i === 0 && !isTie ? '🏆 ' : ''}{p}
-              </span>
-              <span style={{ color: colors.neonGreen, fontWeight: 700, fontSize: '18px' }}>
-                {scores[p]}
-              </span>
-            </div>
-          ))}
+      <div className="page is-narrow" style={gameStyle}>
+        <div className="pixel-box panel">
+          <PixelPicture name="trophy" className="panel-picture" />
+          <h1 className="panel-title">{isTie ? 'Berabere!' : `${winner} Kazandı!`}</h1>
+          <p className="panel-text">Oyun sona erdi, işte son skorlar:</p>
+          <ul className="score-list">
+            {sortedPlayers.map((p) => (
+              <li key={p}>
+                <span>{p}</span>
+                <strong>{scores[p]}</strong>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <button onClick={startNewGame} className="btn btn-primary" style={{ width: '100%' }}>
-          Yeni Oyun Başlat
-        </button>
+        <button onClick={startNewGame} className="pixel-box pixel-button is-quiet is-wide">Yeni Oyun Başlat</button>
       </div>
     );
   }
@@ -177,108 +162,85 @@ export default function GamePage() {
   // ------- OYUNCU EKLEME EKRANI -------
   if (!gameStarted) {
     return (
-      <div className="container">
-        <Link to="/" aria-label="Ana sayfaya dön" style={{ display: 'inline-flex', marginBottom: '20px' }}>
+      <div className="page is-narrow" style={gameStyle}>
+        <Link to="/" aria-label="Ana sayfaya dön" className="back-link">
           <Icon name="back" color={colors.cream} size={28} />
         </Link>
-        <h1 className="title" style={{ marginBottom: '6px' }}>Tahmin Oyunu</h1>
-        <p className="subtitle" style={{ marginBottom: '24px' }}>
-          Oyuncuları ekle, anlat, buldur, kazan
-        </p>
+        <div className="screen-head">
+          <PixelPicture name="game" className="screen-picture" />
+          <div>
+            <h1 className="screen-title">Tahmin Oyunu</h1>
+            <p className="screen-lead">Oyuncuları ekle, anlat, buldur, kazan</p>
+          </div>
+        </div>
 
-        <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
+        <div className="player-form">
           <input
             type="text"
             className="input"
-            style={{ flex: 1 }}
             value={newPlayerName}
             onChange={(e) => setNewPlayerName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && addPlayer()}
             placeholder="Oyuncu adı yaz"
+            aria-label="Oyuncu adı"
           />
-          <button className="btn btn-secondary" onClick={addPlayer}>
-            Ekle
-          </button>
+          <button className="pixel-box pixel-button is-quiet" onClick={addPlayer}>Ekle</button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
+        <ul className="player-list">
           {players.map((p) => (
-            <div
-              key={p}
-              className="card"
-              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px' }}
-            >
-              <span style={{ color: colors.cream, fontSize: '15px' }}>{p}</span>
-              <button
-                onClick={() => removePlayer(p)}
-                aria-label={`${p} oyuncusunu sil`}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', padding: '8px', color: colors.pink, fontSize: '14px', fontWeight: 600 }}
-              >
-                <Icon name="delete" color={colors.pink} />
+            <li key={p} className="pixel-box is-dark">
+              <span>{p}</span>
+              <button onClick={() => removePlayer(p)} aria-label={`${p} oyuncusunu sil`} className="delete-button">
+                <Icon name="delete" />
                 Sil
               </button>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {error && <p style={{ color: colors.red, marginBottom: '12px', fontSize: '14px' }}>{error}</p>}
+        {error && <p className="error-text" role="alert">{error}</p>}
 
-        <button className="btn btn-primary" style={{ width: '100%' }} onClick={startGame}>
-          Oyunu Başlat
-        </button>
+        <button className="pixel-box pixel-button is-wide" onClick={startGame}>Oyunu Başlat</button>
       </div>
     );
   }
 
   const currentPlayer = players[currentPlayerIndex];
+  const isHurry = timeLeft <= 10;
 
   return (
-    <div className="container">
+    <div className="page is-narrow" style={gameStyle}>
       {/* Skor tablosu */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
-        <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+      <div className="game-bar">
+        <div className="score-chips">
           {players.map((p) => (
-            <span
-              key={p}
-              style={{
-                color: p === currentPlayer ? colors.neonGreen : colors.lightBlue,
-                fontWeight: p === currentPlayer ? 700 : 400,
-                fontSize: '14px',
-              }}
-            >
-              {p}: {scores[p]}
-            </span>
+            <span key={p}>{p}: <strong>{scores[p]}</strong></span>
           ))}
         </div>
-        <button onClick={endGame} className="btn btn-secondary" style={{ padding: '8px 14px', fontSize: '13px' }}>
-          Oyunu Bitir
-        </button>
+        <button onClick={endGame} className="end-button">Oyunu Bitir</button>
       </div>
 
-      <div style={{ display: 'flex', gap: '20px', marginBottom: '20px' }}>
-        <p style={{ color: colors.cream, fontSize: '16px' }}>
-          Anlatan: <strong style={{ color: colors.neonGreen }}>{currentPlayer}</strong>
-        </p>
-        <p style={{ color: colors.cream, fontSize: '16px' }}>
-          Tahmin eden: <strong style={{ color: '#FCA019' }}>{guesserName}</strong>
-        </p>
+      <div className="turn">
+        <p>Anlatan: <strong>{currentPlayer}</strong></p>
+        <p>Tahmin eden: <strong>{guesserName}</strong></p>
       </div>
 
       {/* Konu seçme */}
       {!wordData && openTopics.length > 0 && (
         <>
-          <h2 style={{ color: colors.cream, fontSize: '18px', marginBottom: '14px' }}>Bir konu seç</h2>
-          <button onClick={handleRandomTopic} className="btn btn-primary" style={{ width: '100%', marginBottom: '12px' }}>
+          <h2 className="screen-title">Bir konu seç</h2>
+          <button onClick={handleRandomTopic} className="pixel-box pixel-button is-wide">
             <Icon name="random" />
             Rastgele konu
           </button>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+          <div className="topic-grid">
             {wordLists.map((list) => (
               <button
                 key={list.id}
                 onClick={() => handlePickTopic(list)}
                 disabled={!openTopics.includes(list)}
-                className="btn btn-secondary"
+                className="pixel-box pixel-button is-dark"
               >
                 {list.topic}
               </button>
@@ -287,182 +249,74 @@ export default function GamePage() {
         </>
       )}
       {!wordData && openTopics.length === 0 && (
-        <p style={{ color: colors.cream, fontSize: '16px' }}>
-          Bütün kelimeleri bitirdiniz! "Oyunu Bitir"e basıp skorlara bakın.
-        </p>
+        <p className="screen-lead">Bütün kelimeleri bitirdiniz! "Oyunu Bitir"e basıp skorlara bakın.</p>
       )}
 
       {/* Telefonu anlatana verme ekranı: kelime burada görünmez */}
       {wordData && !wordVisible && (
-        <div className="card static" style={{ textAlign: 'center', padding: '28px 24px' }}>
-          <h2 style={{ color: colors.cream, fontSize: '24px', marginBottom: '10px' }}>
-            Telefonu {withDative(currentPlayer)} ver
-          </h2>
-          <p className="subtitle" style={{ marginBottom: '24px' }}>
-            Kelimeyi yalnızca {currentPlayer} görsün. Süre, kelime görününce başlar.
-          </p>
-          <button onClick={handleShowWord} className="btn btn-primary" style={{ width: '100%' }}>
-            Kelimeyi göster
-          </button>
+        <div className="pixel-box panel">
+          <PixelPicture name="game" className="panel-picture" />
+          <h2 className="panel-title">Telefonu {withDative(currentPlayer)} ver</h2>
+          <p className="panel-text">Kelimeyi yalnızca {currentPlayer} görsün. Süre, kelime görününce başlar.</p>
+          <button onClick={handleShowWord} className="pixel-box pixel-button is-quiet is-wide">Kelimeyi göster</button>
         </div>
       )}
 
       {/* Kelime kartı + sayaç */}
       {wordData && wordVisible && roundResult === null && (
-        <div className="card static" style={{ border: `2px solid ${colors.lilac}`, padding: '28px 24px' }}>
-          {/* Mod rozeti */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                backgroundColor: 'rgba(255,255,255,0.08)',
-                color: colors.lightBlue,
-                padding: '6px 16px',
-                borderRadius: '999px',
-                fontSize: '12px',
-                fontWeight: 700,
-                letterSpacing: '0.5px',
-                textTransform: 'uppercase',
-              }}
-            >
-              {wordData.mode === 'sessiz' ? '🔇 Sessiz Anlat' : wordData.mode === 'serbest' ? '🗣️ Serbest Anlat' : '🔀 Karma Mod'}
-            </span>
-          </div>
+        <div className="pixel-box panel">
+          <p className="mode-badge">
+            {wordData.mode === 'sessiz' ? '🔇 Sessiz Anlat' : wordData.mode === 'serbest' ? '🗣️ Serbest Anlat' : '🔀 Karma Mod'}
+          </p>
+          <h2 className="panel-title">{wordData.word}</h2>
 
-          {/* Kelime */}
-          <h2
-            style={{
-              textAlign: 'center',
-              color: colors.cream,
-              fontSize: '34px',
-              marginBottom: '20px',
-              fontWeight: 800,
-              letterSpacing: '-0.5px',
-            }}
-          >
-            {wordData.word}
-          </h2>
-
-          {/* Yasaklı kelimeler */}
-          {wordData.mode === 'serbest' && wordData.forbiddenWords?.length > 0 && (
-            <div style={{ marginBottom: '20px', textAlign: 'center' }}>
-              <p style={{ color: colors.lightBlue, fontSize: '11px', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                Yasaklı Kelimeler
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
-                {wordData.forbiddenWords.map((w, i) => (
-                  <span
-                    key={i}
-                    style={{
-                      backgroundColor: colors.red,
-                      color: colors.cream,
-                      padding: '6px 14px',
-                      borderRadius: '10px',
-                      fontSize: '13px',
-                      fontWeight: 600,
-                    }}
-                  >
-                    {w}
-                  </span>
+          {wordData.forbiddenWords.length > 0 && (
+            <>
+              <p className="chip-label">Yasaklı kelimeler</p>
+              <ul className="chips">
+                {wordData.forbiddenWords.map((w) => <li key={w} className="is-forbidden">{w}</li>)}
+              </ul>
+            </>
+          )}
+          {wordData.hintWords.length > 0 && (
+            <>
+              <p className="chip-label">Yardımcı kelimeler</p>
+              <ul className="chips">
+                {wordData.hintWords.map((h) => (
+                  <li key={h.text}>{h.mode === 'sessiz' ? '🔇' : '🗣️'} {h.text}</li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </>
           )}
 
-          {/* Karma mod yardımcı kelimeler */}
-          {wordData.mode === 'karma' && wordData.hintWords?.length > 0 && (
-            <div style={{ marginBottom: '20px', textAlign: 'center' }}>
-              <p style={{ color: colors.lightBlue, fontSize: '11px', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                Yardımcı Kelimeler
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
-                {wordData.hintWords.map((h, i) => (
-                  <span
-                    key={i}
-                    style={{
-                      backgroundColor: h.mode === 'sessiz' ? 'rgba(255,255,255,0.06)' : colors.red,
-                      border: h.mode === 'sessiz' ? `1px solid ${colors.lightBlue}` : 'none',
-                      color: colors.cream,
-                      padding: '6px 14px',
-                      borderRadius: '10px',
-                      fontSize: '13px',
-                      fontWeight: 600,
-                    }}
-                  >
-                    {h.mode === 'sessiz' ? '🔇' : '🗣️'} {h.text}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          
-          {/* Sayaç */}
-          <div style={{ marginBottom: '24px' }}>
-            <p
-              style={{
-                textAlign: 'center',
-                fontSize: '52px',
-                fontWeight: 800,
-                fontFamily: 'monospace',
-                color: timeLeft <= 10 ? colors.red : colors.cream,
-                marginBottom: '10px',
-              }}
-            >
-              {formatTime(timeLeft)}
-            </p>
-            <div style={{ width: '100%', height: '8px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '4px', overflow: 'hidden' }}>
-              <div
-                style={{
-                  width: `${(timeLeft / ROUND_SECONDS) * 100}%`,
-                  height: '100%',
-                  backgroundColor: timeLeft <= 10 ? colors.red : colors.lilac,
-                  borderRadius: '4px',
-                  transition: 'width 1s linear, background-color 0.3s ease',
-                }}
-              />
-            </div>
+          <div className={isHurry ? 'timer is-hurry' : 'timer'}>
+            <p>{formatTime(timeLeft)}</p>
+            <div className="timer-bar"><div style={{ width: `${(timeLeft / ROUND_SECONDS) * 100}%` }} /></div>
           </div>
 
-          {/* Butonlar */}
-          <button onClick={handleCorrectGuess} className="btn btn-primary" style={{ width: '100%', marginBottom: '10px' }}>
-            Bildi!
-          </button>
-          <button onClick={handleGiveUp} className="btn btn-secondary" style={{ width: '100%' }}>
-            Pes Et
-          </button>
+          <div className="panel-actions">
+            <button onClick={handleCorrectGuess} className="pixel-box pixel-button is-good">Bildi!</button>
+            <button onClick={handleGiveUp} className="pixel-box pixel-button is-quiet">Pes Et</button>
+          </div>
         </div>
       )}
 
       {/* Sonuç: kazandı */}
       {roundResult === 'won' && (
-        <div className="card" style={{ textAlign: 'center' }}>
-          <p style={{ color: colors.neonGreen, fontSize: '22px', fontWeight: 700, marginBottom: '16px' }}>
-            {guesserName} 1 puan kazandı!
-          </p>
-          <button onClick={nextTurn} className="btn btn-primary" style={{ width: '100%' }}>
-            Sıradaki Oyuncu
-          </button>
+        <div className="pixel-box panel is-good">
+          <PixelPicture name="trophy" className="panel-picture" />
+          <h2 className="panel-title">{guesserName} 1 puan kazandı!</h2>
+          <button onClick={nextTurn} className="pixel-box pixel-button is-quiet is-wide">Sıradaki Oyuncu</button>
         </div>
       )}
 
       {/* Sonuç: süre doldu ya da pes edildi / ceza */}
       {(roundResult === 'timeUp' || roundResult === 'gaveUp') && (
-        <div className="card" style={{ textAlign: 'center' }}>
-          <p style={{ color: colors.red, fontSize: '20px', fontWeight: 700, marginBottom: '10px' }}>
-            {roundResult === 'gaveUp' ? 'Pes ettin!' : '⏰ Süre doldu!'}
-          </p>
-          <p style={{ color: colors.cream, fontSize: '16px', marginBottom: '10px' }}>
-            Doğru kelime: <strong>{wordData.word}</strong>
-          </p>
-          <p style={{ color: colors.cream, fontSize: '16px', marginBottom: '20px' }}>
-            {currentPlayer} cezayı yapıyor: <strong>{penalty}</strong>
-          </p>
-          <button onClick={nextTurn} className="btn btn-primary" style={{ width: '100%' }}>
-            Cezayı Yaptım, Devam Et
-          </button>
+        <div className="pixel-box panel">
+          <h2 className="panel-title">{roundResult === 'gaveUp' ? 'Pes ettin!' : '⏰ Süre doldu!'}</h2>
+          <p className="panel-text">Doğru kelime: <strong>{wordData.word}</strong></p>
+          <p className="penalty">{currentPlayer} cezayı yapıyor: <strong>{penalty}</strong></p>
+          <button onClick={nextTurn} className="pixel-box pixel-button is-quiet is-wide">Cezayı Yaptım, Devam Et</button>
         </div>
       )}
     </div>

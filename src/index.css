@@ -886,9 +886,19 @@ button.pixel-box:active {
   font-weight: 600;
 }
 
+.face-camera {
+  padding-top: 24px;
+  text-align: center;
+}
+
+.face-camera video {
+  margin: 8px 0 20px;
+}
+
 /* Dosya kutusu görünmez ama klavyeyle seçilebilir */
 .photo-box label {
   position: relative;
+  margin-top: 28px;
 }
 
 .photo-box input {
@@ -1070,5 +1080,18 @@ button.pixel-box:active {
   a.pixel-box:active,
   button.pixel-box:active {
     transform: none;
+  }
+}
+
+/* Üç kart olunca yan yana sığsın, boşluk kalmasın */
+@media (min-width: 960px) {
+  .feature-grid:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 720px) and (max-width: 959px) {
+  .feature-grid > :nth-child(3) {
+    grid-column: 1 / -1;
   }
 }

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
 import { characters } from '../data/characters';
-import { loadFaceReader, readFrame } from '../services/faceReader';
+import { cameraMessage, collectFrames, openCamera, stopCamera, wait } from '../services/faceCamera';
+import { loadFaceReader } from '../services/faceReader';
 import { findCharacter, medianOf } from '../services/faceRules';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
@@ -25,13 +26,6 @@ const instructions = {
   cakil: 'Çeneni yukarı kaldır.',
   tas: 'Hiçbir şey yapma, boş boş bak.',
 };
-const cameraErrors = {
-  NotAllowedError: 'Kameraya izin verilmedi. Adres çubuğundaki kamera simgesinden izin ver.',
-  NotFoundError: 'Bu bilgisayarda kamera bulunamadı.',
-  NotReadableError: 'Kamera şu an başka bir programda açık. Onu kapatıp yeniden dene.',
-};
-
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const nameOf = (id) => characters.find((item) => item.id === id).name;
 const round = (values) => Object.fromEntries(Object.entries(values).map(([key, value]) => [key, Number(value.toFixed(3))]));
 
@@ -43,20 +37,9 @@ function beep(audio, frequency) {
   tone.stop(audio.currentTime + 0.15);
 }
 
-// Belirtilen süre boyunca kareleri okur. Yüz yoksa ya da birden çoksa sebebini döner.
 async function collect(reader, video, ms) {
-  const frames = [];
-  const counts = { none: 0, many: 0 };
-  const end = performance.now() + ms;
-  while (performance.now() < end) {
-    const { faces, values } = readFrame(reader, video);
-    if (faces === 1) frames.push(values);
-    else counts[faces === 0 ? 'none' : 'many'] += 1;
-    await new Promise(requestAnimationFrame);
-  }
-  if (counts.many > frames.length) return { problem: 'Birden fazla yüz görünüyor, yalnız sen kal.' };
-  if (frames.length < 3 || counts.none > frames.length) return { problem: 'Yüzün görünmüyor. Işığa dön, kameraya yaklaş.' };
-  return { values: round(medianOf(frames)), frames: frames.length };
+  const { problem, frames } = await collectFrames(reader, video, ms);
+  return problem ? { problem } : { values: round(medianOf(frames)), frames: frames.length };
 }
 
 export default function MeasurePage() {
@@ -68,7 +51,7 @@ export default function MeasurePage() {
   const [records, setRecords] = useState([]);
 
   function closeCamera() {
-    streamRef.current?.getTracks().forEach((track) => track.stop());
+    stopCamera(streamRef.current);
     streamRef.current = null;
     audioRef.current?.close();
     audioRef.current = null;
@@ -116,7 +99,7 @@ export default function MeasurePage() {
     setStep({ phase: 'loading' });
     try {
       // Kamera izni yalnızca bu düğmeye basınca istenir
-      streamRef.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
+      streamRef.current = await openCamera();
       audioRef.current = new AudioContext();
       videoRef.current.srcObject = streamRef.current;
       await videoRef.current.play();
@@ -147,7 +130,7 @@ export default function MeasurePage() {
     } catch (err) {
       console.error(err);
       closeCamera();
-      setStep({ phase: 'error', message: cameraErrors[err.name] ?? `Surat okuyucu açılamadı: ${err.message}` });
+      setStep({ phase: 'error', message: cameraMessage(err) ?? `Surat okuyucu açılamadı: ${err.message}` });
     }
   }
 

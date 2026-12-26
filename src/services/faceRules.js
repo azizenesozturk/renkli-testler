@@ -17,8 +17,15 @@ export function medianOf(frames) {
   );
 }
 
-// Her surat için "değer / eşik". 1 ve üstü "bu surat yapılmış" demektir.
-export function scoreFaces(neutral, face, headLimits = { yaw: 14, pitch: 12 }) {
+// yaw ve pitch: başın kaç derece dönünce "tam yapılmış" sayılacağı.
+// clearFace ve clearHead: bir değişimin belirgin sayılması için gereken en düşük puan.
+// Sayılar tahmindir, ölçüm yapılınca düzeltilecek.
+const CAMERA = { yaw: 14, pitch: 12, clearFace: 0.5, clearHead: 0.7 };
+// Fotoğrafta normal duruş bilinmez, o yüzden daha belirgin bir değişim istenir
+const PHOTO = { yaw: 20, pitch: 15, clearFace: 0.7, clearHead: 1 };
+
+// Her ifade normal duruşa göre ne kadar değişti? 1, o suratın tam yapılmış hâlidir.
+export function scoreFaces(neutral, face, limits = CAMERA) {
   const change = (key) => face[key] - neutral[key];
   const both = (key) => (change(`${key}Left`) + change(`${key}Right`)) / 2;
 
@@ -43,25 +50,35 @@ export function scoreFaces(neutral, face, headLimits = { yaw: 14, pitch: 12 }) {
     lupur: when(!isOpen, change('mouthPucker') / 0.45),
     vak: when(!isOpen && !isSmiling, browUp / 0.35),
     tursu: when(!isOpen, both('mouthFrown') / 0.2),
-    pispis: Math.abs(change('yaw')) / headLimits.yaw,
+    pispis: Math.abs(change('yaw')) / limits.yaw,
     yamuk: when(!isOpen, mouthSide / 0.3),
-    cakil: change('pitch') / headLimits.pitch,
+    cakil: change('pitch') / limits.pitch,
   };
 }
 
-// Baş belirgin dönünce ağız ve kaş sayıları da kayar, o yüzden önce başa bakılır
-export function findCharacter(neutral, face, headLimits) {
-  const scores = scoreFaces(neutral, face, headLimits);
-  const best = (ids) => ids.reduce((a, b) => (scores[b] > scores[a] ? b : a));
-
-  const head = best(['pispis', 'cakil']);
-  if (scores[head] >= 1) return head;
-  const expression = best(Object.keys(scores).filter((id) => id !== 'pispis' && id !== 'cakil'));
-  return scores[expression] >= 1 ? expression : 'tas';
+// En çok değişen ifade kazanır. Belirgin bir değişim yoksa sonuç Taş Surat'tır, yani her zaman bir sonuç çıkar.
+function pickStrongest(neutral, face, limits) {
+  const isClear = ([id, score]) => score >= (id === 'pispis' || id === 'cakil' ? limits.clearHead : limits.clearFace);
+  const [best] = Object.entries(scoreFaces(neutral, face, limits)).filter(isClear).sort((a, b) => b[1] - a[1]);
+  return best ? { id: best[0], score: best[1] } : { id: 'tas', score: 0 };
 }
 
-// Fotoğrafta normal duruş bilinmez: yüzün düz baktığı varsayılır, baş için daha belirgin bir hareket istenir
+export function findCharacter(neutral, face) {
+  return pickStrongest(neutral, face, CAMERA).id;
+}
+
+// Süreyi üçe bölüp suratın en güçlü olduğu bölümü alır. Her bölümün ortancası alındığı için
+// kısa bir göz kırpma sonucu değiştirmez.
+export function findStrongest(neutral, frames) {
+  const size = Math.ceil(frames.length / 3);
+  const parts = [0, 1, 2].map((i) => frames.slice(i * size, (i + 1) * size)).filter((part) => part.length > 0);
+  return parts
+    .map((part) => pickStrongest(neutral, medianOf(part), CAMERA))
+    .reduce((a, b) => (b.score > a.score ? b : a)).id;
+}
+
+// Fotoğrafta yüzün düz ve ifadesiz hâli sıfır kabul edilir
 export function findCharacterInPhoto(face) {
   const straight = Object.fromEntries(Object.keys(face).map((key) => [key, 0]));
-  return findCharacter(straight, face, { yaw: 20, pitch: 15 });
+  return pickStrongest(straight, face, PHOTO).id;
 }

@@ -9,8 +9,9 @@ import { withCountPossessive } from '../services/turkish';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
 import ShareButton from '../components/common/ShareButton';
+import FaceCamera from '../components/Face/FaceCamera';
 
-const photoProblems = {
+const problems = {
   none: 'Fotoğrafta yüz bulamadım. Yüzünün yakından ve karşıdan göründüğü bir fotoğraf seç.',
   many: 'Fotoğrafta birden fazla yüz var. Yalnız olduğun bir fotoğraf seç.',
   unreadable: 'Bu dosya açılamadı. Başka bir fotoğraf seç.',
@@ -29,6 +30,7 @@ export default function FacePage() {
   const [character, setCharacter] = useState(null);
   const [found, setFound] = useState(getFoundCharacters);
   const [isNew, setIsNew] = useState(false);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isReading, setIsReading] = useState(false);
   // Surat okuyucu inerken yüzde, inmiyorken null
   const [progress, setProgress] = useState(null);
@@ -45,13 +47,43 @@ export default function FacePage() {
     window.scrollTo(0, 0);
   }
 
+  function handleOpenCamera() {
+    setError('');
+    setCharacter(null);
+    setIsCameraOpen(true);
+    window.scrollTo(0, 0);
+  }
+
+  // Kamera ve fotoğraf aynı yoldan sonuç verir
+  function handleProblem({ problem, message }) {
+    setIsCameraOpen(false);
+    setError(message ?? problems[problem]);
+    setNeedsPicker(true);
+    if (problem === 'reader') setIsPickerOpen(true);
+  }
+
+  function handleFound(id) {
+    setIsCameraOpen(false);
+    setNeedsPicker(import.meta.env.OLCUM);
+    setCharacter(characters.find((item) => item.id === id));
+    setIsNew(!found.includes(id));
+    setFound(characters.map((item) => item.id).filter((other) => other === id || found.includes(other)));
+    window.scrollTo(0, 0);
+    try {
+      saveFoundCharacter(id);
+    } catch (err) {
+      console.error(err);
+      setError('Karakter bu cihaza kaydedilemedi, sayfayı kapatınca koleksiyondan silinir.');
+    }
+  }
+
   // Surat okuyucu ancak bu düğmeye basınca inmeye başlar; fotoğraf seçilirken zaman kazandırır
   async function handleOpenPicker() {
     try {
       await loadFaceReader('IMAGE', setProgress);
     } catch (err) {
       console.error('Surat okuyucu hazırlanamadı:', err);
-      setError(photoProblems[err.problem ?? 'reader']);
+      setError(problems[err.problem ?? 'reader']);
     }
   }
 
@@ -65,25 +97,16 @@ export default function FacePage() {
     setCharacter(null);
     const { problem, values } = await readPhoto(file, setProgress);
     setIsReading(false);
-    if (problem) {
-      setError(photoProblems[problem]);
-      setNeedsPicker(true);
-      if (problem === 'reader') setIsPickerOpen(true);
-      return;
-    }
-    setNeedsPicker(import.meta.env.OLCUM);
+    if (problem) handleProblem({ problem });
+    else handleFound(findCharacterInPhoto(values));
+  }
 
-    const id = findCharacterInPhoto(values);
-    setCharacter(characters.find((item) => item.id === id));
-    setIsNew(!found.includes(id));
-    setFound(characters.map((item) => item.id).filter((other) => other === id || found.includes(other)));
-    window.scrollTo(0, 0);
-    try {
-      saveFoundCharacter(id);
-    } catch (err) {
-      console.error(err);
-      setError('Karakter bu cihaza kaydedilemedi, sayfayı kapatınca koleksiyondan silinir.');
-    }
+  if (isCameraOpen) {
+    return (
+      <div className="page is-narrow" style={{ '--color': characters[0].color }}>
+        <FaceCamera onFound={handleFound} onProblem={handleProblem} onCancel={() => setIsCameraOpen(false)} />
+      </div>
+    );
   }
 
   return (
@@ -120,7 +143,10 @@ export default function FacePage() {
 
       <div className="photo-box">
         {error && <p className="error-text" role="alert">{error}</p>}
-        <label className={`pixel-box pixel-button is-wide ${character ? 'is-dark' : ''}`}>
+        <button onClick={handleOpenCamera} disabled={isReading} className={`pixel-box pixel-button is-wide ${character ? 'is-dark' : ''}`}>
+          {character ? 'Yeniden dene' : 'Kamerayı aç'}
+        </button>
+        <label className="pixel-box pixel-button is-wide is-dark">
           {isReading ? (progress === null ? 'Suratına bakıyorum…' : 'Fotoğrafın hazır, bekle…') : character ? 'Başka fotoğraf seç' : 'Fotoğraf seç'}
           <input type="file" accept="image/*" onClick={handleOpenPicker} onChange={handlePhoto} disabled={isReading} />
         </label>

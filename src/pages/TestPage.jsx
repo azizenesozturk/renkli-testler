@@ -4,6 +4,7 @@ import { colors } from '../data/colors';
 import { pictures } from '../data/pictures';
 import { tests, pickRandomTest, resultPicture } from '../services/content';
 import { calculateResult, shuffleOptions } from '../services/scoring';
+import { useResultPictures } from '../services/useResultPictures';
 import { saveTestResult } from '../services/historyService';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
@@ -40,6 +41,8 @@ function TestRunner({ test }) {
   const [result, setResult] = useState(null);
   const [saveError, setSaveError] = useState('');
   const advancing = useRef(false);
+  // Test başlarken iner, sonuç gelene kadar hazır olur
+  const resultPictures = useResultPictures();
 
   function handleSelectOption(optionIndex) {
     // Hızlı çift tıklama soruyu atlamasın, sonucu iki kez kaydetmesin
@@ -87,7 +90,7 @@ function TestRunner({ test }) {
 
   // ------- SONUÇ EKRANI -------
   if (result) {
-    const picture = resultPicture(test.title, result.winner.name);
+    const picture = resultPicture(test.title, result.winner.name, resultPictures);
     return (
       <div className="page result" style={{ '--color': picture.color }}>
         <Link to="/" aria-label="Ana sayfaya dön" className="back-link">

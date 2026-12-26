@@ -794,7 +794,7 @@ button.pixel-box:active {
 
 .history-card {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding: 12px 4px 12px 12px;
@@ -805,7 +805,6 @@ button.pixel-box:active {
 .history-picture {
   width: 64px;
   height: 64px;
-  margin-right: 6px;
 }
 
 .history-test {

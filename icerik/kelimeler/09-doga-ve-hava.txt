@@ -1,0 +1,41 @@
+# Doğa ve Hava
+Gökkuşağı: renk, yağmur, yedi
+Şimşek: gök, ışık, fırtına
+Kardan Adam: havuç, atkı, kış
+Kartopu: atmak, soğuk, eldiven
+Çığ: dağ, kar, yuvarlanmak
+Yanardağ: lav, patlamak, duman
+Şelale: su, düşmek, yüksek
+Deprem: sallanmak, yer, masa altı
+Hortum: rüzgâr, dönmek, yıkmak
+Sis: görmemek, sabah, beyaz
+Dolu: buz, yağmak, araba
+Kuraklık: su, çatlak, yağmur
+Güneş Tutulması: Ay, gözlük, karanlık
+Dolunay: gece, yuvarlak, kurt
+Kuyruklu Yıldız: gökyüzü, uzay, kaymak
+Mağara: karanlık, sarkıt, yarasa
+Çöl: kum, deve, sıcak
+Yosun: yeşil, deniz, kaygan
+Buzul: erimek, kutup, soğuk
+Orman: ağaç, yeşil, kaybolmak
+Bataklık: batmak, çamur, sivrisinek
+Uçurum: düşmek, yüksek, kenar
+Ada: deniz, ıssız, çevrili
+Nehir: akmak, su, köprü
+Gelgit: deniz, Ay, yükselmek
+Kaktüs: diken, çöl, su
+Ayçiçeği: güneş, sarı, çekirdek
+Papatya: seviyor sevmiyor, beyaz, taç
+Dört Yapraklı Yonca: şans, yeşil, bulmak
+Mantar: şapka, orman, zehirli
+Bulut: gökyüzü, beyaz, pamuk
+Sarmaşık: duvar, tırmanmak, yaprak
+Sonbahar: yaprak, sarı, dökülmek
+Ağaç Kovuğu: delik, baykuş, saklanmak
+Meltem: esmek, deniz, hafif
+Çiy: sabah, damla, çimen
+Kozalak: çam, düşmek, sert
+Kuş Yuvası: yumurta, dal, ağaç
+Yankı: ses, dağ, tekrar
+Yağmur Birikintisi: zıplamak, su, çizme

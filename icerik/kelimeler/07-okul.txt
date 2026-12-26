@@ -1,0 +1,41 @@
+# Okul
+Karne: not, yıl sonu, almak
+Teneffüs: zil, bahçe, ara
+Kara Tahta: tebeşir, yazmak, silmek
+Kalemlik: kalem, fermuar, çanta
+Silgi: silmek, yanlış, beyaz
+Kalemtıraş: açmak, çöp, uç
+Pergel: daire, çizmek, sivri
+Cetvel: ölçmek, düz, santim
+Kopya Çekmek: sınav, gizli, yan sıra
+Yoklama: burada, isim, liste
+Müdür: oda, okul, yönetmek
+Nöbetçi Öğrenci: kapı, gün, görev
+Kantin: tost, sıra, para
+Servis: minibüs, sabah, şoför
+Ödev: ev, yapmak, unutmak
+Sözlü Sınav: kalkmak, soru, heyecan
+Beden Eğitimi: eşofman, koşmak, ders
+Laboratuvar: deney, tüp, önlük
+Mikroskop: büyütmek, küçük, bakmak
+Dünya Küresi: çevirmek, ülke, yuvarlak
+İskelet Modeli: kemik, vücut, sınıf
+Flüt: üflemek, delik, müzik
+Sulu Boya: fırça, resim, su
+Yapıştırıcı: kâğıt, yapışmak, tüp
+Defter Kabı: kaplamak, etiket, plastik
+Sırt Çantası: taşımak, ağır, omuz
+Boş Ders: öğretmen, gürültü, serbest
+Mezuniyet: kep, diploma, tören
+Veli Toplantısı: anne, öğretmen, konuşmak
+Bilgi Yarışması: soru, takım, düğme
+Çarpım Tablosu: ezber, sayı, matematik
+Alfabe: harf, yirmi dokuz, okumak
+İstiklal Marşı: ayakta, bayrak, pazartesi
+Okul Gezisi: otobüs, müze, izin
+Pano: raptiye, asmak, duvar
+Projeksiyon: yansıtmak, perde, ışık
+Sınıf Başkanı: seçim, susturmak, oy
+Fosforlu Kalem: sarı, çizmek, parlak
+Okul Korosu: şarkı, sahne, şef
+Yaz Tatili: deniz, üç ay, sıcak

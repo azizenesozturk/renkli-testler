@@ -1,0 +1,41 @@
+# Tatil ve Seyahat
+Bavul: tekerlek, toplamak, kıyafet
+Pasaport: ülke, damga, sınır
+Uçak Bileti: koltuk, almak, havaalanı
+Güneş Kremi: sürmek, yanmak, plaj
+Şezlong: uzanmak, plaj, şemsiye
+Deniz Simidi: şişirmek, yüzmek, bel
+Şnorkel: nefes, su altı, maske
+Kumdan Kale: kova, kürek, dalga
+Çadır: kamp, kurmak, uyumak
+Uyku Tulumu: fermuar, kamp, gece
+Kamp Ateşi: odun, yanmak, etrafında
+Pusula: kuzey, yön, iğne
+Harita: yol, bulmak, katlamak
+Karavan: tekerlek, ev, yol
+Otel Resepsiyonu: anahtar, giriş, oda
+Açık Büfe: tabak, doldurmak, otel
+Hediyelik Eşya: magnet, almak, turist
+Kartpostal: göndermek, pul, resim
+Sıcak Hava Balonu: Kapadokya, uçmak, sepet
+Teleferik: dağ, kabin, tel
+Tekne Turu: koy, kaptan, yüzmek
+Hamak: ağaç, sallanmak, uyumak
+Palmiye: ada, uzun, gölge
+Emniyet Kemeri: bağlamak, araba, koltuk
+Deniz Kabuğu: kulak, ses, kumsal
+Mola Yeri: otobüs, çay, tuvalet
+Gezi Rehberi: anlatmak, grup, müze
+Piramit: Mısır, üçgen, firavun
+Eyfel Kulesi: Paris, demir, yüksek
+Özçekim: telefon, poz, kol
+Yürüyüş Botu: ayak, dağ, çamur
+Boyun Yastığı: uyumak, uçak, U şekli
+Termal Kaplıca: sıcak su, buhar, şifa
+Safari: aslan, cip, dürbün
+Hız Treni: ray, çığlık, ters
+Dönme Dolap: yüksek, yavaş, manzara
+Akvaryum: balık, cam, su
+Turist Otobüsü: üstü açık, şehir, gezmek
+Jet Lag: saat, uykusuz, uzak
+Kayıp Eşya Bürosu: aramak, unutmak, teslim

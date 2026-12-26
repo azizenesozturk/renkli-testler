@@ -1,80 +1,55 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
+import { useState, useRef } from 'react';
 import { colors } from '../data/colors';
-import {
-  generateTestQuestions,
-  generateRandomTopic,
-  generateResultComment,
-} from '../services/geminiService';
-import { calculateScores } from '../services/scoring';
-import { saveTestResult } from '../services/firebaseService';
+import { tests, pickRandomTest } from '../services/content';
+import { calculateResult, shuffleOptions } from '../services/scoring';
+import { saveTestResult } from '../services/historyService';
 import Icon from '../components/common/Icon';
 import QuestionCard from '../components/Test/QuestionCard';
 
-export default function TestPage() {
+// /test adresi rastgele bir teste gönderir
+export function RandomTestRedirect() {
   const location = useLocation();
-  const [topic, setTopic] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [testData, setTestData] = useState(null);
+  const [test] = useState(() => pickRandomTest(location.state?.except));
+  return <Navigate to={`/test/${test.id}`} replace />;
+}
 
+export default function TestPage() {
+  const { id } = useParams();
+  const test = tests.find((t) => t.id === id);
+
+  if (!test) {
+    return (
+      <div className="container">
+        <h1 className="title" style={{ marginBottom: '6px' }}>Böyle bir test yok</h1>
+        <p className="subtitle" style={{ marginBottom: '24px' }}>Adres yanlış yazılmış ya da test kaldırılmış olabilir.</p>
+        <Link to="/" className="btn btn-primary" style={{ textDecoration: 'none' }}>Ana sayfaya dön</Link>
+      </div>
+    );
+  }
+  return <TestRunner key={id} test={test} />;
+}
+
+function TestRunner({ test }) {
+  const [questions, setQuestions] = useState(() => shuffleOptions(test.questions));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
-  const [showResult, setShowResult] = useState(false);
   const [result, setResult] = useState(null);
-  const [resultComment, setResultComment] = useState('');
-  const [commentLoading, setCommentLoading] = useState(false);
-
-  useEffect(() => {
-    if (location.state?.topic) {
-      setTopic(location.state.topic);
-    }
-  }, [location.state]);
-
-  async function handleCreateTest() {
-    if (!topic.trim()) {
-      setError('Lütfen bir konu yazın');
-      return;
-    }
-    setError('');
-    setLoading(true);
-    setTestData(null);
-    setShowResult(false);
-
-    try {
-      const data = await generateTestQuestions(topic, 8);
-      setTestData(data);
-      setAnswers(new Array(data.questions.length).fill(null));
-      setCurrentIndex(0);
-    } catch (err) {
-      console.error(err);
-      setError('Bir hata oluştu: ' + err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleRandomTopic() {
-    setError('');
-    setLoading(true);
-    try {
-      const randomTopic = await generateRandomTopic();
-      setTopic(randomTopic);
-    } catch (err) {
-      console.error(err);
-      setError('Rastgele konu alınamadı: ' + err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [saveError, setSaveError] = useState('');
+  const advancing = useRef(false);
 
   function handleSelectOption(optionIndex) {
+    // Hızlı çift tıklama soruyu atlamasın, sonucu iki kez kaydetmesin
+    if (advancing.current) return;
+    advancing.current = true;
+
     const newAnswers = [...answers];
     newAnswers[currentIndex] = optionIndex;
     setAnswers(newAnswers);
 
     setTimeout(() => {
-      if (currentIndex < testData.questions.length - 1) {
+      advancing.current = false;
+      if (currentIndex < questions.length - 1) {
         setCurrentIndex(currentIndex + 1);
       } else {
         finishTest(newAnswers);
@@ -83,78 +58,62 @@ export default function TestPage() {
   }
 
   function handleGoBack() {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
-    }
+    if (!advancing.current && currentIndex > 0) setCurrentIndex(currentIndex - 1);
   }
 
-  async function finishTest(finalAnswers) {
-    const scoreResult = calculateScores(testData.profiles, testData.questions, finalAnswers);
-    setResult(scoreResult);
-    setShowResult(true);
-
-    setCommentLoading(true);
+  function finishTest(finalAnswers) {
+    const newResult = calculateResult(test.results, questions, finalAnswers);
+    setResult(newResult);
     try {
-      const comment = await generateResultComment(
-        topic,
-        scoreResult.winnerProfile.label,
-        scoreResult.winnerPercentage
-      );
-      setResultComment(comment);
-      await saveTestResult(topic, scoreResult.winnerProfile.label, scoreResult.winnerPercentage, comment);
+      saveTestResult(test.title, newResult.winner.name, newResult.percentage);
+      setSaveError('');
     } catch (err) {
       console.error(err);
-      setResultComment('Sonucun harika görünüyor!');
-    } finally {
-      setCommentLoading(false);
+      setSaveError('Sonuç bu cihaza kaydedilemedi, geçmişte görünmeyecek.');
     }
   }
 
   function handleRestart() {
-    setTestData(null);
-    setTopic('');
-    setShowResult(false);
+    setQuestions(shuffleOptions(test.questions));
+    setCurrentIndex(0);
+    setAnswers([]);
     setResult(null);
-    setResultComment('');
   }
 
   // ------- SONUÇ EKRANI -------
-  if (showResult && result) {
+  if (result) {
     return (
       <div className="container">
-        <Link to="/" style={{ display: 'inline-flex', marginBottom: '20px' }}>
+        <Link to="/" aria-label="Ana sayfaya dön" style={{ display: 'inline-flex', marginBottom: '20px' }}>
           <Icon name="back" color={colors.cream} size={28} />
         </Link>
-        <p className="subtitle" style={{ marginBottom: '4px' }}>Sonucun:</p>
+        <p className="subtitle" style={{ marginBottom: '4px' }}>{test.title}</p>
         <h1 className="title" style={{ marginBottom: '20px' }}>
-          {result.winnerProfile.label} · %{result.winnerPercentage}
+          {result.winner.name} · %{result.percentage}
         </h1>
 
-        <div className="card" style={{ marginBottom: '20px' }}>
-          {commentLoading ? (
-            <p className="subtitle">Yorum hazırlanıyor...</p>
-          ) : (
-            <p style={{ color: colors.cream, lineHeight: '1.6', fontSize: '15px' }}>
-              {resultComment}
-            </p>
-          )}
+        <div className="card static" style={{ marginBottom: '20px' }}>
+          <p style={{ color: colors.cream, lineHeight: '1.6', fontSize: '15px' }}>
+            {result.winner.comment}
+          </p>
         </div>
 
+        {saveError && <p style={{ color: colors.pink, marginBottom: '20px', fontSize: '14px' }}>{saveError}</p>}
+
         <div style={{ marginBottom: '24px' }}>
-          {testData.profiles.map((p) => (
-            <div key={p.id} style={{ marginBottom: '12px' }}>
+          {result.percentages.map(({ name, percentage }) => (
+            <div key={name} style={{ marginBottom: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', color: colors.cream, fontSize: '14px', marginBottom: '4px' }}>
-                <span>{p.label}</span>
-                <span>%{result.percentages[p.id]}</span>
+                <span>{name}</span>
+                <span>%{percentage}</span>
               </div>
               <div style={{ width: '100%', height: '8px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '4px' }}>
                 <div
                   style={{
-                    width: `${result.percentages[p.id]}%`,
+                    width: `${percentage}%`,
                     height: '100%',
-                    backgroundColor: p.id === result.winnerProfile.id ? colors.neonGreen : colors.lilac,
+                    backgroundColor: name === result.winner.name ? colors.neonGreen : colors.lilac,
                     borderRadius: '4px',
-                    transition: 'width 0.4s ease',
                   }}
                 />
               </div>
@@ -162,74 +121,35 @@ export default function TestPage() {
           ))}
         </div>
 
-        <button onClick={handleRestart} className="btn btn-primary" style={{ width: '100%' }}>
-          Yeni Test Oluştur
+        <Link
+          to="/test"
+          state={{ except: test.id }}
+          className="btn btn-primary"
+          style={{ width: '100%', marginBottom: '10px', textDecoration: 'none' }}
+        >
+          Başka Test
+        </Link>
+        <button onClick={handleRestart} className="btn btn-secondary" style={{ width: '100%' }}>
+          Tekrar Çöz
         </button>
       </div>
     );
   }
 
   // ------- TEST DEVAM EDİYOR -------
-  if (testData) {
-    const currentQuestion = testData.questions[currentIndex];
-    return (
-      <div className="container">
-        <Link to="/" style={{ display: 'inline-flex', marginBottom: '20px' }}>
-          <Icon name="back" color={colors.cream} size={28} />
-        </Link>
-        <QuestionCard
-          question={currentQuestion.question}
-          options={currentQuestion.options}
-          selectedIndex={answers[currentIndex]}
-          onSelectOption={handleSelectOption}
-          onGoBack={handleGoBack}
-          currentNumber={currentIndex + 1}
-          totalQuestions={testData.questions.length}
-        />
-      </div>
-    );
-  }
-
-  // ------- KONU GİRME EKRANI -------
+  const currentQuestion = questions[currentIndex];
   return (
     <div className="container">
-      <Link to="/" style={{ display: 'inline-flex', marginBottom: '20px' }}>
-        <Icon name="back" color={colors.cream} size={28} />
-      </Link>
-      <h1 className="title" style={{ marginBottom: '6px' }}>Test Oluştur</h1>
-      <p className="subtitle" style={{ marginBottom: '24px' }}>
-        Bir konu yaz, kişilik testin hazır olsun
-      </p>
-
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '14px' }}>
-        <input
-          type="text"
-          className="input"
-          style={{ flex: 1 }}
-          value={topic}
-          onChange={(e) => setTopic(e.target.value)}
-          placeholder="Örn: Ben gay mıyım"
-        />
-        <button
-          onClick={handleRandomTopic}
-          title="Rastgele konu"
-          className="btn btn-secondary"
-          style={{ padding: '14px' }}
-        >
-          <Icon name="random" color="#F3701E" />
-        </button>
-      </div>
-
-      <button
-        onClick={handleCreateTest}
-        disabled={loading}
-        className="btn btn-primary"
-        style={{ width: '100%' }}
-      >
-        {loading ? 'Oluşturuluyor...' : 'Testi Oluştur'}
-      </button>
-
-      {error && <p style={{ color: colors.red, marginTop: '12px', fontSize: '14px' }}>{error}</p>}
+      <p style={{ color: colors.cream, fontWeight: 700, marginBottom: '14px' }}>{test.title}</p>
+      <QuestionCard
+        question={currentQuestion.question}
+        options={currentQuestion.options}
+        selectedIndex={answers[currentIndex]}
+        onSelectOption={handleSelectOption}
+        onGoBack={handleGoBack}
+        currentNumber={currentIndex + 1}
+        totalQuestions={questions.length}
+      />
     </div>
   );
 }

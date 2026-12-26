@@ -1,0 +1,41 @@
+# Hayvanlar
+Penguen: buz, yürümek, siyah beyaz
+Zürafa: boyun, uzun, yaprak
+Kirpi: diken, yuvarlanmak, küçük
+Ahtapot: kol, sekiz, deniz
+Kanguru: zıplamak, cep, Avustralya
+Bukalemun: renk, saklanmak, dil
+Kaplumbağa: yavaş, kabuk, ev
+Papağan: konuşmak, tekrar, renkli
+Deve: hörgüç, çöl, susuz
+Kunduz: baraj, diş, ağaç
+Baykuş: gece, göz, kafa çevirmek
+Yarasa: ters, mağara, kanat
+Flamingo: pembe, tek ayak, göl
+Tavus Kuşu: kuyruk, renkli, açmak
+Yılan: sürünmek, zehir, tıslamak
+Su Aygırı: ağız, nehir, büyük
+Timsah: diş, nehir, çanta
+Köstebek: toprak, kazmak, tünel
+Salyangoz: kabuk, yavaş, iz
+Ateş Böceği: ışık, gece, yaz
+Yunus: zıplamak, akıllı, deniz
+Denizatı: küçük, dik, kuyruk
+Panda: bambu, Çin, siyah beyaz
+Kedi: miyav, tırnak, süt
+Tembel Hayvan: yavaş, asılmak, dal
+Sincap: fındık, kuyruk, ağaç
+Horoz: sabah, ötmek, ibik
+Keçi: sakal, tırmanmak, süt
+Arı: bal, kovan, sokmak
+Kelebek: kanat, tırtıl, çiçek
+Örümcek: ağ, sekiz, tavan
+Kurbağa: vrak, zıplamak, yeşil
+Leylek: yuva, göç, baca
+Fil: hortum, büyük, kulak
+Aslan: yele, kral, kükremek
+Zebra: çizgi, at, Afrika
+Goril: göğüs, güçlü, muz
+Köpek Balığı: yüzgeç, diş, film
+Kokarca: koku, kaçmak, çizgi
+Yengeç: yan yan, kıskaç, kum

@@ -1,0 +1,41 @@
+# Spor ve Oyun
+Penaltı: kaleci, on bir metre, vurmak
+Basketbol: pota, top, uzun
+Voleybol: file, smaç, takım
+Tenis: raket, sarı top, kort
+Beyzbol: sopa, eldiven, Amerika
+Yüzme: havuz, kulaç, mayo
+Halter: ağırlık, kaldırmak, güçlü
+Boks: eldiven, yumruk, ring
+Güreş: minder, yağ, tutmak
+Okçuluk: yay, hedef, atmak
+Bowling: devirmek, top, lobut
+Bilardo: ıstaka, masa, delik
+Satranç: şah, taş, düşünmek
+Tavla: zar, pul, kahvehane
+Okey: taş, ıstaka, dört kişi
+Saklambaç: saymak, bulmak, ebe
+Taş Kâğıt Makas: el, üç, kazanmak
+Seksek: taş, tek ayak, çizgi
+Yakar Top: vurmak, kaçmak, orta
+İp Atlama: zıplamak, saymak, çevirmek
+Halat Çekme: takım, güç, ip
+Yapboz: parça, birleştirmek, resim
+Uçurtma: rüzgâr, ip, gökyüzü
+Misket: cam, yuvarlamak, çukur
+Topaç: dönmek, ip, çevirmek
+Maraton: koşmak, uzun, kırk iki
+Kayak: kar, dağ, pist
+Buz Pateni: kaymak, denge, soğuk
+Kaykay: tekerlek, tahta, rampa
+Sörf: dalga, tahta, deniz
+Paraşüt: atlamak, uçak, açılmak
+Dağcılık: tırmanmak, zirve, ip
+Eskrim: kılıç, maske, beyaz
+Golf: sopa, çimen, delik
+Yoga: esnemek, nefes, mat
+Bisiklet Yarışı: pedal, kask, tur
+Langırt: kol, masa, gol
+Çuval Yarışı: zıplamak, düşmek, piknik
+Sessiz Sinema: film, anlatmak, el
+Sandalye Kapmaca: müzik, oturmak, dönmek

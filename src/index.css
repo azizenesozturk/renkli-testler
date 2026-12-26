@@ -14,6 +14,11 @@
   padding: 0;
 }
 
+button,
+input {
+  font-family: inherit;
+}
+
 body {
   background-color: var(--color-background);
   color: var(--color-cream);
@@ -106,4 +111,12 @@ body {
   color: var(--color-light-blue);
   font-size: 15px;
   opacity: 0.85;
+}
+
+/* Klavyeyle gezerken seçili öğe belli olsun */
+a:focus-visible,
+button:focus-visible,
+.input:focus-visible {
+  outline: 3px solid var(--color-neon-green);
+  outline-offset: 3px;
 }

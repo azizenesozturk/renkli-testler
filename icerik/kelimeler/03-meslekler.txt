@@ -1,0 +1,41 @@
+# Meslekler
+İtfaiyeci: yangın, hortum, kırmızı
+Kuaför: saç, makas, fön
+Astronot: uzay, roket, Ay
+Pilot: uçak, kaptan, gökyüzü
+Garson: tepsi, sipariş, bahşiş
+Diş Hekimi: dolgu, ağız, koltuk
+Çiftçi: tarla, traktör, ekmek
+Hakem: düdük, kart, maç
+Dalgıç: tüp, su altı, palet
+Sihirbaz: şapka, tavşan, numara
+Palyaço: burun, sirk, güldürmek
+Orkestra Şefi: çubuk, müzik, yönetmek
+Arkeolog: kazı, fırça, eski
+Dedektif: ipucu, büyüteç, suç
+Postacı: mektup, çanta, adres
+Çoban: koyun, değnek, dağ
+Balıkçı: olta, ağ, tekne
+Ressam: fırça, tuval, boya
+Heykeltıraş: taş, çekiç, yontmak
+Veteriner: hayvan, muayene, aşı
+Cankurtaran: havuz, düdük, boğulmak
+Taksi Şoförü: sarı, taksimetre, yol
+Terzi: iğne, iplik, dikmek
+Marangoz: tahta, testere, çivi
+Fırıncı: ekmek, un, sabah
+Hâkim: tokmak, mahkeme, karar
+Kütüphaneci: kitap, sessiz, raf
+Tercüman: dil, çevirmek, konuşmak
+Fotoğrafçı: kamera, gülümse, flaş
+Spiker: haber, mikrofon, televizyon
+Dublör: tehlike, düşmek, oyuncu
+Cambaz: ip, denge, yüksek
+Arıcı: bal, maske, kovan
+Boyacı: duvar, rulo, merdiven
+Elektrikçi: kablo, priz, çarpmak
+Şarkıcı: konser, sahne, ses
+Kasiyer: market, para, barkod
+Emlakçı: ev, kiralık, göstermek
+Mimar: çizim, bina, proje
+Tiyatro Oyuncusu: sahne, rol, perde

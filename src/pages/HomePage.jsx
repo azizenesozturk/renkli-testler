@@ -1,23 +1,10 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
+import { tests } from '../services/content';
 import Icon from '../components/common/Icon';
 
-const popularTests = [
-  { icon: 'heart', title: 'Ruh Eşin Hangi Dönemden?' },
-  { icon: 'world', title: 'Hangi Ülkeye Ait Olmalısın?' },
-  { icon: 'pizza', title: 'Yiyecek Tercihine Göre IQ Seviyen' },
-  { icon: 'darkSide', title: 'İçindeki Karanlık Yön Hangisi?' },
-  { icon: 'tv', title: 'İzlediğin Filmlere Göre Ruhsal Yaşın' },
-  { icon: 'tv', title: 'Hangi Dizi Karakterisin?' },
-];
 
 export default function HomePage() {
-  const navigate = useNavigate();
-
-  function handleTestClick(title) {
-    navigate('/test', { state: { topic: title } });
-  }
-
   return (
     <div className="container">
       {/* Üst bar */}
@@ -44,7 +31,7 @@ export default function HomePage() {
 
       {/* Ana aksiyon kartları */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '36px' }}>
-        <Link to="/test" style={{ textDecoration: 'none' }}>
+        <Link to="/test" style={{ display: 'block', borderRadius: '12px', textDecoration: 'none' }}>
           <div
             className="card"
             style={{
@@ -56,17 +43,17 @@ export default function HomePage() {
           >
             <div>
               <p style={{ color: colors.cream, fontWeight: 700, fontSize: '18px' }}>
-                Test Oluştur
+                Rastgele Test
               </p>
               <p style={{ color: colors.cream, opacity: 0.85, fontSize: '14px', marginTop: '2px' }}>
-                Konunu yaz, kişilik testin hazır olsun
+                Bas, bakalım şansına ne çıkacak
               </p>
             </div>
-            <Icon name="testIcon" color="#FCA019" size={28} />
+            <Icon name="dice" color="#FCA019" size={28} />
           </div>
         </Link>
 
-        <Link to="/oyun" style={{ textDecoration: 'none' }}>
+        <Link to="/oyun" style={{ display: 'block', borderRadius: '12px', textDecoration: 'none' }}>
           <div
             className="card"
             style={{
@@ -89,28 +76,28 @@ export default function HomePage() {
         </Link>
       </div>
 
-      {/* Popüler testler */}
+      {/* Testler */}
       <h2 style={{ color: colors.cream, fontSize: '18px', fontWeight: 700, marginBottom: '14px' }}>
-        Popüler Testler
+        Testler
       </h2>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        {popularTests.map((test, i) => (
-          <div
-            key={i}
+        {tests.map((test) => (
+          <Link
+            key={test.id}
+            to={`/test/${test.id}`}
             className="card"
-            onClick={() => handleTestClick(test.title)}
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: '14px',
               padding: '14px 16px',
-              cursor: 'pointer',
+              textDecoration: 'none',
             }}
           >
             <Icon name={test.icon} color="#FB1378" size={22} />
             <span style={{ color: colors.lightBlue, fontSize: '15px' }}>{test.title}</span>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

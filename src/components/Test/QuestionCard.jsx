@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import OptionButton from './OptionButton';
 import { colors } from '../../data/colors';
 import Icon from '../common/Icon';
@@ -13,13 +14,14 @@ export default function QuestionCard({
 }) {
   return (
     <div>
-      {/* Üst satır: geri butonu + ilerleme */}
+      {/* Üst satır: önceki soru + ilerleme + testten çık */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
         {currentNumber > 1 && (
           <button
             onClick={onGoBack}
             style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px', display: 'flex' }}
             title="Önceki soru"
+            aria-label="Önceki soru"
           >
             <Icon name="back" color={colors.lightBlue} size={22} />
           </button>
@@ -34,6 +36,9 @@ export default function QuestionCard({
             }}
           />
         </div>
+        <Link to="/" title="Testten çık" aria-label="Testten çık" style={{ display: 'flex', padding: '4px' }}>
+          <Icon name="close" color={colors.lightBlue} size={22} />
+        </Link>
       </div>
       <p className="subtitle" style={{ marginBottom: '20px' }}>
         Soru {currentNumber} / {totalQuestions}

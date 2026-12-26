@@ -1,0 +1,41 @@
+# Mutfak
+Çaydanlık: çay, demlik, kaynatmak
+Tencere: kapak, pişirmek, ocak
+Tava: yumurta, kızartmak, yağ
+Kepçe: çorba, servis, kaşık
+Turşu Kavanozu: cam, sirke, kapak
+Rende: havuç, peynir, tel
+Süzgeç: delik, su, makarna
+Blender: karıştırmak, elektrik, smoothie
+Mikrodalga: ısıtmak, dakika, patlamış mısır
+Fırın: kek, sıcak, tepsi
+Buzluk: buz, dondurmak, soğuk
+Bulaşık Makinesi: tabak, deterjan, yıkamak
+Önlük: aşçı, bağlamak, kirlenmek
+Tuzluk: beyaz, sallamak, yemek
+Kesme Tahtası: bıçak, doğramak, soğan
+Fırın Eldiveni: el, yanmak, tutmak
+Cezve: kahve, köpük, küçük
+Davlumbaz: koku, duman, ocak
+Limon Sıkacağı: ekşi, su, çevirmek
+Çırpıcı: yumurta, krema, tel
+Soyacak: patates, kabuk, ince
+Huni: şişe, dökmek, dar
+Saklama Kabı: kapak, artan yemek, plastik
+Peçete: ağız, silmek, kâğıt
+Kürdan: diş, ince, tahta
+Pipet: içmek, bardak, çekmek
+Ekmek Kızartma Makinesi: dilim, fırlamak, sabah
+Oklava: börek, uzun, hamur
+Sarımsak Ezici: diş, koku, sıkmak
+Konserve Açacağı: teneke, çevirmek, ton balığı
+Alüminyum Folyo: parlak, sarmak, rulo
+Çöp Kovası: atmak, koku, poşet
+Bulaşık Süngeri: köpük, ovmak, sarı
+Ekmek Sepeti: dilim, masa, hasır
+Kahve Değirmeni: çekirdek, öğütmek, çevirmek
+Fincan Takımı: misafir, kahve, vitrin
+Tepsi: taşımak, bardak, düz
+Sürahi: su, dökmek, masa
+Kek Kalıbı: delik, hamur, yağlamak
+Buzdolabı Mıknatısı: yapışmak, tatil, hediyelik

@@ -1,0 +1,41 @@
+# Yiyecek ve İçecek
+Lahmacun: kıyma, limon, dürmek
+Karnıyarık: patlıcan, kıyma, fırın
+Mantı: yoğurt, küçük, hamur
+Simit: susam, yuvarlak, sokak
+Baklava: şerbet, fıstık, tepsi
+Çilek: kırmızı, reçel, tarla
+Ayran: yoğurt, köpük, tuz
+Çoban Salata: domates, salatalık, soğan
+Menemen: domates, yumurta, soğan
+Mercimek Çorbası: kaşık, limon, sarı
+Yaprak Sarma: pirinç, sarmak, asma
+Dondurma: külah, soğuk, yaz
+Pamuk Şeker: pembe, lunapark, yapışkan
+Patlamış Mısır: sinema, tuz, kâse
+Sucuk: yumurta, mangal, baharat
+Hamburger: ekmek, köfte, patates
+Pizza: dilim, İtalya, kutu
+Spagetti: çatal, dolamak, uzun
+Aşure: kaynatmak, komşu, nohut
+Lokum: kutu, gül, ikram
+Şalgam: mor, acı, Adana
+Soda: gaz, şişe, maden suyu
+Salep: sıcak, tarçın, kış
+Karpuz: çekirdek, yeşil, kesmek
+Nar: tane, kırmızı, ekşi
+Muz: soymak, sarı, maymun
+Ananas: diken, tropik, dilim
+Hindistan Cevizi: kırmak, palmiye, süt
+Limonata: ekşi, bardak, yaz
+Waffle: çikolata, kare, meyve
+Bal: arı, kavanoz, tatlı
+Zeytin: kahvaltı, siyah, ağaç
+Cacık: yoğurt, salatalık, sarımsak
+Midye Dolma: limon, kabuk, sokak
+Kokoreç: ekmek, baharat, gece
+Sütlaç: pirinç, fırın, tatlı
+Gözleme: sac, ıspanak, hamur
+Çiğ Köfte: acı, marul, yoğurmak
+Türk Kahvesi: fincan, fal, telve
+Kestane: soba, kabuk, kış

@@ -1,40 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
-import { getTestHistory, deleteTestResult } from '../services/firebaseService';
+import { getTestHistory, deleteTestResult } from '../services/historyService';
 import Icon from '../components/common/Icon';
 
 export default function HistoryPage() {
-  const [history, setHistory] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    loadHistory();
-  }, []);
-
-  async function loadHistory() {
-    setLoading(true);
-    try {
-      const data = await getTestHistory();
-      setHistory(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleDelete(id) {
-    await deleteTestResult(id);
-    setHistory(history.filter((item) => item.id !== id));
-  }
+  const [history, setHistory] = useState(getTestHistory);
 
   return (
-    <div style={{ padding: '40px', maxWidth: '600px', margin: '0 auto' }}>
+    <div className="container">
+      <Link to="/" aria-label="Ana sayfaya dön" style={{ display: 'inline-flex', marginBottom: '20px' }}>
+        <Icon name="back" color={colors.cream} size={28} />
+      </Link>
       <h1 style={{ color: colors.cream, marginBottom: '20px' }}>Geçmiş Testler</h1>
 
-      {loading && <p style={{ color: colors.lightBlue }}>Yükleniyor...</p>}
-
-      {!loading && history.length === 0 && (
+      {history.length === 0 && (
         <p style={{ color: colors.lightBlue }}>
           Henüz çözülmüş bir test yok. Hadi bir tane oluştur!
         </p>
@@ -62,8 +42,15 @@ export default function HistoryPage() {
             </p>
           </div>
           <button
-            onClick={() => handleDelete(item.id)}
+            onClick={() => setHistory(deleteTestResult(item.id))}
+            aria-label={`${item.topic} sonucunu sil`}
             style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              color: colors.red,
+              fontSize: '14px',
+              fontWeight: 600,
               background: 'none',
               border: 'none',
               cursor: 'pointer',
@@ -71,6 +58,7 @@ export default function HistoryPage() {
             }}
           >
             <Icon name="delete" color={colors.red} />
+            Sil
           </button>
         </div>
       ))}

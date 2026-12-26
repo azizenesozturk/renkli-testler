@@ -29,10 +29,7 @@ const icons = {
     <path d="M8 20h8v-2h4v2h-2v2H6v-2H4v-2h4v2Zm-4-2H2V6h2v12Zm12 0H8v-2h8v2Zm6 0h-2V6h2v12Zm-8-4h-4v-2h4v2Zm-4-2H8V8h2v4Zm6 0h-2V8h2v4Zm-2-4h-4V6h4v2ZM6 6H4V4h2v2Zm14 0h-2V4h2v2Zm-2-2H6V2h12v2Z" />
   ),
   delete: (
-    <path d="M16 13v-2h-2v2h2Zm-2-2V9h-2v2h2Zm0 4v-2h-2v2h2Zm-2-6V7h-2v2h2Zm0 8v-2h-2v2h2ZM10 7V5H8v2h2Zm0 12v-2H8v2h2Z" />
-  ),
-  topicInput: (
-    <path d="M22 22h-2v-2h2v2Zm-2-2h-2v-2h2v2Zm-6-2H6v-2h8v2Zm4 0h-2v-2h2v2ZM6 16H4v-2h2v2Zm10 0h-2v-2h2v2ZM4 14H2V6h2v8Zm7-5h3v2h-3v3H9v-3H6V9h3V6h2v3Zm7 5h-2V6h2v8ZM6 6H4V4h2v2Zm10 0h-2V4h2v2Zm-2-2H6V2h8v2Z" />
+    <path d="M9 2h6v2H9zM3 4h18v2H3zM5 6h2v14H5zM17 6h2v14h-2zM7 20h10v2H7zM9 9h2v8H9zM13 9h2v8h-2z" />
   ),
   random: (
     <>
@@ -57,11 +54,32 @@ const icons = {
   darkSide: (
     <path d="M2 15h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 13h4v2H4zm0 8h4v-2H4zm16-8h-4v2h4zm0 8h-4v-2h4zM8 11h8v2H8zm0 12h8v-2H8zm2-8h4v4h-4zm1-6V5h2v4zM3 7V5h2v2zm2 2V7h2v2zm14-2V5h2v2zm-2 2V7h2v2zM9 5V3h2v2zM1 5V3h2v2zm16 0V3h2v2zm-6-2V1h2v2zM3 3V1h2v2zm16 0V1h2v2zm-6 2V3h2v2zM5 5V3h2v2zm16 0V3h2v2z" />
   ),
-  testIcon: (
-    <path d="M2 3h9v2H2zM0 19h11v2H0zM13 3h9v2h-9zm0 16h11v2H13zM11 5h2v18h-2zM0 5h2v14H0zm22 0h2v14h-2zm-7 2h5v2h-5zm0 4h5v2h-5zm0 4h2v2h-2z" />
-  ),
   gameIcon: (
     <path d="M9 11h2v2H9zm4 0h2v2h-2zM7 7h10v2H7zM5 9h2v6H5zm2 6h10v2H7zm10-6h2v6h-2zm-6-4h2v2h-2zM4 2h4v2H4zm0 18h4v2H4zM16 2h4v2h-4zm0 18h4v2h-4zM2 4h2v4H2zm0 12h2v4H2zM20 4h2v4h-2zm0 12h2v4h-2z" />
+  ),
+  dice: (
+    <path d="M0 0h24v2h-24zM0 2h2v2h-2zM22 2h2v2h-2zM0 4h2v2h-2zM4 4h4v2h-4zM16 4h4v2h-4zM22 4h2v2h-2zM0 6h2v2h-2zM4 6h4v2h-4zM16 6h4v2h-4zM22 6h2v2h-2zM0 8h2v2h-2zM22 8h2v2h-2zM0 10h2v2h-2zM10 10h4v2h-4zM22 10h2v2h-2zM0 12h2v2h-2zM10 12h4v2h-4zM22 12h2v2h-2zM0 14h2v2h-2zM22 14h2v2h-2zM0 16h2v2h-2zM4 16h4v2h-4zM16 16h4v2h-4zM22 16h2v2h-2zM0 18h2v2h-2zM4 18h4v2h-4zM16 18h4v2h-4zM22 18h2v2h-2zM0 20h2v2h-2zM22 20h2v2h-2zM0 22h24v2h-24z" />
+  ),
+  film: (
+    <path d="M0 0h24v2h-24zM0 2h2v2h-2zM4 2h2v2h-2zM10 2h4v2h-4zM18 2h2v2h-2zM22 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM10 4h4v2h-4zM18 4h2v2h-2zM22 4h2v2h-2zM0 6h24v2h-24zM0 8h2v2h-2zM22 8h2v2h-2zM0 10h2v2h-2zM8 10h4v2h-4zM22 10h2v2h-2zM0 12h2v2h-2zM8 12h8v2h-8zM22 12h2v2h-2zM0 14h2v2h-2zM8 14h8v2h-8zM22 14h2v2h-2zM0 16h2v2h-2zM8 16h4v2h-4zM22 16h2v2h-2zM0 18h2v2h-2zM22 18h2v2h-2zM0 20h24v2h-24z" />
+  ),
+  tea: (
+    <path d="M6 0h2v2h-2zM14 0h2v2h-2zM8 2h2v2h-2zM16 2h2v2h-2zM6 4h2v2h-2zM14 4h2v2h-2zM2 8h18v2h-18zM2 10h2v2h-2zM18 10h6v2h-6zM2 12h2v2h-2zM18 12h2v2h-2zM22 12h2v2h-2zM2 14h2v2h-2zM18 14h2v2h-2zM22 14h2v2h-2zM2 16h2v2h-2zM18 16h6v2h-6zM4 18h2v2h-2zM16 18h2v2h-2zM6 20h10v2h-10zM0 22h22v2h-22z" />
+  ),
+  plug: (
+    <path d="M6 0h4v2h-4zM14 0h4v2h-4zM6 2h4v2h-4zM14 2h4v2h-4zM6 4h4v2h-4zM14 4h4v2h-4zM2 6h20v2h-20zM2 8h2v2h-2zM20 8h2v2h-2zM2 10h2v2h-2zM20 10h2v2h-2zM2 12h2v2h-2zM20 12h2v2h-2zM4 14h2v2h-2zM18 14h2v2h-2zM6 16h12v2h-12zM10 18h4v2h-4zM10 20h4v2h-4zM10 22h4v2h-4z" />
+  ),
+  basket: (
+    <path d="M8 0h8v2h-8zM6 2h2v2h-2zM16 2h2v2h-2zM4 4h2v2h-2zM18 4h2v2h-2zM2 6h2v2h-2zM20 6h2v2h-2zM0 8h24v2h-24zM0 10h2v2h-2zM22 10h2v2h-2zM2 12h2v2h-2zM6 12h2v2h-2zM10 12h4v2h-4zM16 12h2v2h-2zM20 12h2v2h-2zM2 14h2v2h-2zM6 14h2v2h-2zM10 14h4v2h-4zM16 14h2v2h-2zM20 14h2v2h-2zM2 16h2v2h-2zM6 16h2v2h-2zM10 16h4v2h-4zM16 16h2v2h-2zM20 16h2v2h-2zM2 18h2v2h-2zM20 18h2v2h-2zM4 20h16v2h-16z" />
+  ),
+  key: (
+    <path d="M4 2h8v2h-8zM2 4h2v2h-2zM12 4h2v2h-2zM0 6h2v2h-2zM14 6h2v2h-2zM0 8h2v2h-2zM6 8h4v2h-4zM14 8h10v2h-10zM0 10h2v2h-2zM6 10h4v2h-4zM22 10h2v2h-2zM0 12h2v2h-2zM14 12h4v2h-4zM20 12h4v2h-4zM2 14h2v2h-2zM12 14h2v2h-2zM16 14h2v2h-2zM20 14h2v2h-2zM4 16h8v2h-8zM16 16h6v2h-6z" />
+  ),
+  fire: (
+    <path d="M10 0h2v2h-2zM10 2h4v2h-4zM8 4h8v2h-8zM6 6h4v2h-4zM12 6h4v2h-4zM20 6h2v2h-2zM4 8h4v2h-4zM14 8h4v2h-4zM20 8h2v2h-2zM2 10h4v2h-4zM16 10h6v2h-6zM2 12h2v2h-2zM10 12h2v2h-2zM18 12h4v2h-4zM0 14h4v2h-4zM8 14h6v2h-6zM20 14h2v2h-2zM0 16h4v2h-4zM8 16h2v2h-2zM12 16h4v2h-4zM20 16h2v2h-2zM2 18h2v2h-2zM8 18h2v2h-2zM14 18h2v2h-2zM18 18h4v2h-4zM2 20h4v2h-4zM14 20h6v2h-6zM4 22h16v2h-16z" />
+  ),
+  ufo: (
+    <path d="M8 0h8v2h-8zM6 2h2v2h-2zM16 2h2v2h-2zM4 4h2v2h-2zM18 4h2v2h-2zM2 6h20v2h-20zM0 8h2v2h-2zM22 8h2v2h-2zM0 10h2v2h-2zM4 10h4v2h-4zM10 10h4v2h-4zM16 10h4v2h-4zM22 10h2v2h-2zM2 12h20v2h-20zM6 14h2v2h-2zM16 14h2v2h-2zM4 16h2v2h-2zM18 16h2v2h-2zM4 18h2v2h-2zM18 18h2v2h-2zM2 20h2v2h-2zM20 20h2v2h-2z" />
   ),
   back: (
     <>

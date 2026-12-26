@@ -1,0 +1,41 @@
+# Ev Eşyaları
+Yastık: uyumak, baş, tüy
+Yorgan: örtmek, yatak, kalın
+Avize: tavan, ışık, sallanmak
+Halı: yer, silkelemek, desen
+Perde: pencere, çekmek, kumaş
+Ayna: bakmak, yansıma, cam
+Çalar Saat: sabah, uyanmak, zil
+Sallanan Sandalye: ileri geri, oturmak, dede
+Ütü Masası: gömlek, katlamak, kırışık
+Askılık: mont, kapı, kanca
+Oyuncak Ayı: sarılmak, peluş, çocuk
+Vazo: çiçek, su, kırılmak
+Şamdan: mum, ışık, masa
+Kitaplık: raf, okumak, dizmek
+Koltuk: oturmak, salon, minder
+Çekmece: açmak, çorap, dolap
+Elektrik Süpürgesi: toz, ses, çekmek
+Vantilatör: rüzgâr, dönmek, yaz
+Kalorifer: sıcak, kış, petek
+Kapı Zili: basmak, misafir, çalmak
+Uzaktan Kumanda: kanal, televizyon, pil
+Çamaşır Sepeti: kirli, banyo, doldurmak
+Diş Fırçası: macun, ağız, banyo
+Tuvalet Kâğıdı: rulo, banyo, beyaz
+Şampuan: saç, köpük, duş
+Havlu: kurulamak, banyo, asmak
+Terazi: tartmak, denge, ağırlık
+Dikiş Makinesi: kumaş, iğne, pedal
+Mandal: çamaşır, ip, tutturmak
+Merdiven: çıkmak, basamak, yüksek
+Matkap: delik, duvar, ses
+Çekiç: çivi, vurmak, tamir
+Tornavida: vida, çevirmek, alet
+El Feneri: karanlık, pil, ışık
+Sigorta Kutusu: elektrik, atmak, düğme
+Kumbara: para, biriktirmek, domuz
+Fotoğraf Albümü: anı, sayfa, bakmak
+Kapı Kolu: tutmak, açmak, metal
+Priz: fiş, elektrik, duvar
+Beşik: bebek, sallamak, ninni

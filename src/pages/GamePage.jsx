@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
-import { generateGameWord, generateGameTopic } from '../services/geminiService';
+import { wordLists } from '../services/content';
+import { drawWord, pick, unusedWords } from '../services/words';
 import { getRandomPenalty } from '../data/penalties';
+import { withDative } from '../services/turkish';
 import Icon from '../components/common/Icon';
 
 const ROUND_SECONDS = 60;
@@ -16,9 +18,9 @@ export default function GamePage() {
   const [guesserName, setGuesserName] = useState('');
   const [scores, setScores] = useState({});
 
-  const [topic, setTopic] = useState('');
+  const [usedWords, setUsedWords] = useState([]);
   const [wordData, setWordData] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [wordVisible, setWordVisible] = useState(false);
   const [error, setError] = useState('');
   const [timeLeft, setTimeLeft] = useState(ROUND_SECONDS);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -26,6 +28,7 @@ export default function GamePage() {
   const [penalty, setPenalty] = useState('');
 
   const timerRef = useRef(null);
+  const openTopics = wordLists.filter((list) => unusedWords(list, usedWords).length > 0);
 
   useEffect(() => {
     if (timerRunning && timeLeft > 0) {
@@ -39,6 +42,7 @@ export default function GamePage() {
   function addPlayer() {
     if (!newPlayerName.trim()) return;
     setPlayers([...players, newPlayerName.trim()]);
+    if (players.length + 1 >= 2) setError('');
     setScores((prev) => ({ ...prev, [newPlayerName.trim()]: 0 }));
     setNewPlayerName('');
   }
@@ -60,41 +64,25 @@ export default function GamePage() {
     setGuesserName(candidates[Math.floor(Math.random() * candidates.length)]);
   }
 
-  async function handleGetWord() {
-    if (!topic.trim()) {
-      setError('Lütfen bir konu yazın');
-      return;
-    }
-    setError('');
-    setLoading(true);
-    setWordData(null);
+  function handlePickTopic(wordList) {
+    const data = drawWord(wordList, usedWords);
+    if (!data) return;
+    // Aynı oyunda aynı kelime bir daha çıkmasın
+    setUsedWords([...usedWords, data.word]);
+    setWordVisible(false);
     setRoundResult(null);
-
-    try {
-      const data = await generateGameWord(topic);
-      setWordData(data);
-      setTimeLeft(ROUND_SECONDS);
-      setTimerRunning(true);
-    } catch (err) {
-      console.error(err);
-      setError('Kelime alınamadı: ' + err.message);
-    } finally {
-      setLoading(false);
-    }
+    setWordData(data);
   }
 
-  async function handleRandomTopic() {
-    setError('');
-    setLoading(true);
-    try {
-      const randomTopic = await generateGameTopic();
-      setTopic(randomTopic);
-    } catch (err) {
-      console.error(err);
-      setError('Rastgele konu alınamadı: ' + err.message);
-    } finally {
-      setLoading(false);
-    }
+  function handleRandomTopic() {
+    handlePickTopic(pick(openTopics));
+  }
+
+  // Süre, kelime görününce başlar
+  function handleShowWord() {
+    setWordVisible(true);
+    setTimeLeft(ROUND_SECONDS);
+    setTimerRunning(true);
   }
 
   function handleCorrectGuess() {
@@ -106,13 +94,13 @@ export default function GamePage() {
   function handleTimeUp() {
     setTimerRunning(false);
     setPenalty(getRandomPenalty());
-    setRoundResult('lost');
+    setRoundResult('timeUp');
   }
 
   function handleGiveUp() {
     setTimerRunning(false);
     setPenalty(getRandomPenalty());
-    setRoundResult('lost');
+    setRoundResult('gaveUp');
   }
 
   function pickRandomPlayerIndex() {
@@ -128,7 +116,6 @@ export default function GamePage() {
     const newAnlatanIndex = pickRandomPlayerIndex();
     setCurrentPlayerIndex(newAnlatanIndex);
     setGuesserName(pickRandomGuesser(newAnlatanIndex));
-    setTopic('');
     setWordData(null);
     setRoundResult(null);
     setPenalty('');
@@ -144,7 +131,7 @@ export default function GamePage() {
     setGameEnded(false);
     setPlayers([]);
     setScores({});
-    setTopic('');
+    setUsedWords([]);
     setWordData(null);
     setRoundResult(null);
   }
@@ -163,9 +150,6 @@ export default function GamePage() {
 
     return (
       <div className="container" style={{ textAlign: 'center' }}>
-        <p style={{ color: colors.neonGreen, fontSize: '22px', fontWeight: 700, marginBottom: '16px' }}>
-            Bildi! +1 puan
-          </p>
         <h1 className="title" style={{ marginBottom: '6px' }}>
           {isTie ? 'Berabere!' : `${winner} Kazandı!`}
         </h1>
@@ -206,7 +190,7 @@ export default function GamePage() {
   if (!gameStarted) {
     return (
       <div className="container">
-        <Link to="/" style={{ display: 'inline-flex', marginBottom: '20px' }}>
+        <Link to="/" aria-label="Ana sayfaya dön" style={{ display: 'inline-flex', marginBottom: '20px' }}>
           <Icon name="back" color={colors.cream} size={28} />
         </Link>
         <h1 className="title" style={{ marginBottom: '6px' }}>Tahmin Oyunu</h1>
@@ -237,8 +221,13 @@ export default function GamePage() {
               style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px' }}
             >
               <span style={{ color: colors.cream, fontSize: '15px' }}>{p}</span>
-              <button onClick={() => removePlayer(p)} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex' }}>
-                <Icon name="delete" color={colors.red} />
+              <button
+                onClick={() => removePlayer(p)}
+                aria-label={`${p} oyuncusunu sil`}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', padding: '8px', color: colors.pink, fontSize: '14px', fontWeight: 600 }}
+              >
+                <Icon name="delete" color={colors.pink} />
+                Sil
               </button>
             </div>
           ))}
@@ -287,36 +276,51 @@ export default function GamePage() {
         </p>
       </div>
 
-      {/* Konu girme */}
-      {!wordData && (
+      {/* Konu seçme */}
+      {!wordData && openTopics.length > 0 && (
         <>
-          <div style={{ display: 'flex', gap: '10px', marginBottom: '14px' }}>
-            <input
-              type="text"
-              className="input"
-              style={{ flex: 1 }}
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              placeholder="Tahmin edilecek kelimenin konusunu gir"
-            />
-            <button onClick={handleRandomTopic} className="btn btn-secondary" title="Rastgele konu" style={{ padding: '14px' }}>
-              <Icon name="random" color="#F3701E" />
-            </button>
-          </div>
-          <button
-            onClick={handleGetWord}
-            disabled={loading}
-            className="btn btn-primary"
-            style={{ width: '100%' }}
-          >
-            {loading ? 'Kelime hazırlanıyor...' : 'Kelimeyi Getir'}
+          <h2 style={{ color: colors.cream, fontSize: '18px', marginBottom: '14px' }}>Bir konu seç</h2>
+          <button onClick={handleRandomTopic} className="btn btn-primary" style={{ width: '100%', marginBottom: '12px' }}>
+            <Icon name="random" />
+            Rastgele konu
           </button>
-          {error && <p style={{ color: colors.red, marginTop: '12px', fontSize: '14px' }}>{error}</p>}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+            {wordLists.map((list) => (
+              <button
+                key={list.id}
+                onClick={() => handlePickTopic(list)}
+                disabled={!openTopics.includes(list)}
+                className="btn btn-secondary"
+              >
+                {list.topic}
+              </button>
+            ))}
+          </div>
         </>
+      )}
+      {!wordData && openTopics.length === 0 && (
+        <p style={{ color: colors.cream, fontSize: '16px' }}>
+          Bütün kelimeleri bitirdiniz! "Oyunu Bitir"e basıp skorlara bakın.
+        </p>
+      )}
+
+      {/* Telefonu anlatana verme ekranı: kelime burada görünmez */}
+      {wordData && !wordVisible && (
+        <div className="card static" style={{ textAlign: 'center', padding: '28px 24px' }}>
+          <h2 style={{ color: colors.cream, fontSize: '24px', marginBottom: '10px' }}>
+            Telefonu {withDative(currentPlayer)} ver
+          </h2>
+          <p className="subtitle" style={{ marginBottom: '24px' }}>
+            Kelimeyi yalnızca {currentPlayer} görsün. Süre, kelime görününce başlar.
+          </p>
+          <button onClick={handleShowWord} className="btn btn-primary" style={{ width: '100%' }}>
+            Kelimeyi göster
+          </button>
+        </div>
       )}
 
       {/* Kelime kartı + sayaç */}
-      {wordData && roundResult === null && (
+      {wordData && wordVisible && roundResult === null && (
         <div className="card static" style={{ border: `2px solid ${colors.lilac}`, padding: '28px 24px' }}>
           {/* Mod rozeti */}
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
@@ -456,11 +460,14 @@ export default function GamePage() {
         </div>
       )}
 
-      {/* Sonuç: süre doldu / ceza */}
-      {roundResult === 'lost' && (
+      {/* Sonuç: süre doldu ya da pes edildi / ceza */}
+      {(roundResult === 'timeUp' || roundResult === 'gaveUp') && (
         <div className="card" style={{ textAlign: 'center' }}>
           <p style={{ color: colors.red, fontSize: '20px', fontWeight: 700, marginBottom: '10px' }}>
-            ⏰ Süre doldu!
+            {roundResult === 'gaveUp' ? 'Pes ettin!' : '⏰ Süre doldu!'}
+          </p>
+          <p style={{ color: colors.cream, fontSize: '16px', marginBottom: '10px' }}>
+            Doğru kelime: <strong>{wordData.word}</strong>
           </p>
           <p style={{ color: colors.cream, fontSize: '16px', marginBottom: '20px' }}>
             Ceza: <strong>{penalty}</strong>

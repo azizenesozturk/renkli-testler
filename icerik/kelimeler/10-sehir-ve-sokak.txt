@@ -1,0 +1,41 @@
+# Şehir ve Sokak
+Trafik Işığı: kırmızı, durmak, yeşil
+Yaya Geçidi: çizgi, karşı, beyaz
+Kaldırım: yürümek, yol, kenar
+Otobüs Durağı: beklemek, tabela, oturmak
+Metro: yer altı, ray, istasyon
+Çeşme: su, musluk, içmek
+Vapur: martı, iskele, simit
+Dolmuş: para uzatmak, inecek var, minibüs
+Yürüyen Merdiven: basamak, sağda durmak, alışveriş merkezi
+Asansör: kat, düğme, yukarı
+Döner Kapı: otel, itmek, sıkışmak
+Gökdelen: yüksek, kat, cam
+Heykel: taş, meydan, hareketsiz
+Fıskiye: su, havuz, park
+Bank: oturmak, park, tahta
+Salıncak: sallanmak, çocuk, zincir
+Kaydırak: kaymak, merdiven, park
+Tahterevalli: iki kişi, aşağı yukarı, denge
+Çöp Kamyonu: koku, gece, toplamak
+Ambulans: siren, hasta, acele
+Güvercin: meydan, yem, uçmak
+Benzin İstasyonu: depo, araba, doldurmak
+Otopark: araba, yer, bilet
+Oto Yıkama: köpük, araba, fırça
+Köprü: geçmek, nehir, asma
+Tünel: karanlık, dağ, araba
+Semt Pazarı: tezgâh, sebze, bağırmak
+Bakkal: veresiye, mahalle, ekmek
+Eczane: ilaç, yeşil, reçete
+Saat Kulesi: yüksek, meydan, akrep
+Kuru Temizleme: takım elbise, leke, askı
+Sinema: film, bilet, perde
+Müze: eski, gezmek, eser
+Stadyum: maç, tribün, taraftar
+Seyyar Satıcı: araba, bağırmak, sokak
+Sokak Müzisyeni: gitar, para, kutu
+Kavşak: dönmek, yol, dört
+Park Cezası: araba, cam, kâğıt
+Reklam Panosu: büyük, afiş, yol
+Kapıcı: apartman, ekmek, çöp

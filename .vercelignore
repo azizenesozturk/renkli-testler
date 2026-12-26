@@ -1,0 +1,6 @@
+CLAUDE.md
+SURAT-YAP.md
+.env
+.env.*
+node_modules
+dist

@@ -1,10 +1,12 @@
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useState, useRef } from 'react';
 import { colors } from '../data/colors';
+import { pictures } from '../data/pictures';
 import { tests, pickRandomTest } from '../services/content';
 import { calculateResult, shuffleOptions } from '../services/scoring';
 import { saveTestResult } from '../services/historyService';
 import Icon from '../components/common/Icon';
+import PixelPicture from '../components/common/PixelPicture';
 import QuestionCard from '../components/Test/QuestionCard';
 
 // /test adresi rastgele bir teste gönderir
@@ -64,6 +66,7 @@ function TestRunner({ test }) {
   function finishTest(finalAnswers) {
     const newResult = calculateResult(test.results, questions, finalAnswers);
     setResult(newResult);
+    window.scrollTo(0, 0);
     try {
       saveTestResult(test.title, newResult.winner.name, newResult.percentage);
       setSaveError('');
@@ -83,55 +86,41 @@ function TestRunner({ test }) {
   // ------- SONUÇ EKRANI -------
   if (result) {
     return (
-      <div className="container">
-        <Link to="/" aria-label="Ana sayfaya dön" style={{ display: 'inline-flex', marginBottom: '20px' }}>
+      <div className="page result" style={{ '--color': pictures[test.icon].color }}>
+        <Link to="/" aria-label="Ana sayfaya dön" className="result-back">
           <Icon name="back" color={colors.cream} size={28} />
         </Link>
-        <p className="subtitle" style={{ marginBottom: '4px' }}>{test.title}</p>
-        <h1 className="title" style={{ marginBottom: '20px' }}>
-          {result.winner.name} · %{result.percentage}
-        </h1>
 
-        <div className="card static" style={{ marginBottom: '20px' }}>
-          <p style={{ color: colors.cream, lineHeight: '1.6', fontSize: '15px' }}>
-            {result.winner.comment}
-          </p>
-        </div>
-
-        {saveError && <p style={{ color: colors.pink, marginBottom: '20px', fontSize: '14px' }}>{saveError}</p>}
-
-        <div style={{ marginBottom: '24px' }}>
-          {result.percentages.map(({ name, percentage }) => (
-            <div key={name} style={{ marginBottom: '12px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: colors.cream, fontSize: '14px', marginBottom: '4px' }}>
-                <span>{name}</span>
-                <span>%{percentage}</span>
-              </div>
-              <div style={{ width: '100%', height: '8px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '4px' }}>
-                <div
-                  style={{
-                    width: `${percentage}%`,
-                    height: '100%',
-                    backgroundColor: name === result.winner.name ? colors.neonGreen : colors.lilac,
-                    borderRadius: '4px',
-                  }}
-                />
-              </div>
+        <div className="result-layout">
+          <section className="pixel-box result-prize">
+            <p className="result-test">{test.title}</p>
+            <div className="result-stage">
+              <PixelPicture name={test.icon} className="result-picture" />
             </div>
-          ))}
-        </div>
+            <h1 className="result-name">{result.winner.name}</h1>
+            <p className="result-comment">{result.winner.comment}</p>
+          </section>
 
-        <Link
-          to="/test"
-          state={{ except: test.id }}
-          className="btn btn-primary"
-          style={{ width: '100%', marginBottom: '10px', textDecoration: 'none' }}
-        >
-          Başka Test
-        </Link>
-        <button onClick={handleRestart} className="btn btn-secondary" style={{ width: '100%' }}>
-          Tekrar Çöz
-        </button>
+          <div>
+            {saveError && <p className="result-error">{saveError}</p>}
+            <h2 className="result-heading">Sende ne kadar var?</h2>
+            <ul className="result-list">
+              {result.percentages.map(({ name, percentage }) => (
+                <li key={name} className={name === result.winner.name ? 'is-winner' : undefined}>
+                  <span className="result-row">
+                    <span>{name}</span>
+                    <span className="result-percent">%{percentage}</span>
+                  </span>
+                  <span className="result-bar"><span style={{ width: `${percentage}%` }} /></span>
+                </li>
+              ))}
+            </ul>
+            <div className="result-actions">
+              <button onClick={handleRestart} className="pixel-box pixel-button">Tekrar çöz</button>
+              <Link to="/test" state={{ except: test.id }} className="pixel-box pixel-button is-quiet">Başka test</Link>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }

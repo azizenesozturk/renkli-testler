@@ -120,7 +120,7 @@ export default function MeasurePage() {
       audioRef.current = new AudioContext();
       videoRef.current.srcObject = streamRef.current;
       await videoRef.current.play();
-      const reader = await loadFaceReader();
+      const reader = await loadFaceReader('VIDEO');
 
       const done = [];
       for (const character of characters) {

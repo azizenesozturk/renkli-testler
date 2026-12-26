@@ -2,49 +2,147 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
 import { characters } from '../data/characters';
+import { getFoundCharacters, saveFoundCharacter } from '../services/collectionService';
+import { readPhoto } from '../services/faceReader';
+import { findCharacterInPhoto } from '../services/faceRules';
+import { withCountPossessive } from '../services/turkish';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
+import ShareButton from '../components/common/ShareButton';
 
-// Surat Yap'ın sonuç ekranı. Kamera henüz yok: karakter alttaki düğmelerle seçilir.
+const photoProblems = {
+  none: 'Fotoğrafta yüz bulamadım. Yüzünün yakından ve karşıdan göründüğü bir fotoğraf seç.',
+  many: 'Fotoğrafta birden fazla yüz var. Yalnız olduğun bir fotoğraf seç.',
+  unreadable: 'Bu dosya açılamadı. Başka bir fotoğraf seç.',
+  reader: 'Bu telefon surat okuyamadı. Karakterini aşağıdan kendin seç.',
+};
+
+function countText(count) {
+  if (count === 0) return '12 karakterden henüz hiçbirini bulmadın';
+  if (count === characters.length) return '12 karakterin hepsini buldun!';
+  return `12 karakterden ${withCountPossessive(count)} buldun`;
+}
+
 export default function FacePage() {
-  const [character, setCharacter] = useState(characters[0]);
+  const [character, setCharacter] = useState(null);
+  const [found, setFound] = useState(getFoundCharacters);
+  const [isNew, setIsNew] = useState(false);
+  const [isReading, setIsReading] = useState(false);
+  const [error, setError] = useState('');
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
 
-  function handleSelect(item) {
+  // Elle seçilen karakter koleksiyona girmez
+  function handlePick(item) {
     setCharacter(item);
+    setIsNew(false);
+    setError('');
     window.scrollTo(0, 0);
   }
 
+  async function handlePhoto(event) {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+
+    setIsReading(true);
+    setError('');
+    setCharacter(null);
+    const { problem, values } = await readPhoto(file);
+    setIsReading(false);
+    if (problem) {
+      setError(photoProblems[problem]);
+      if (problem === 'reader') setIsPickerOpen(true);
+      return;
+    }
+
+    const id = findCharacterInPhoto(values);
+    setCharacter(characters.find((item) => item.id === id));
+    setIsNew(!found.includes(id));
+    setFound(characters.map((item) => item.id).filter((other) => other === id || found.includes(other)));
+    window.scrollTo(0, 0);
+    try {
+      saveFoundCharacter(id);
+    } catch (err) {
+      console.error(err);
+      setError('Karakter bu cihaza kaydedilemedi, sayfayı kapatınca koleksiyondan silinir.');
+    }
+  }
+
   return (
-    <div className="page is-narrow" style={{ '--color': character.color }}>
+    <div className="page is-narrow" style={{ '--color': character?.color ?? characters[0].color }}>
       <Link to="/" aria-label="Ana sayfaya dön" className="back-link">
         <Icon name="back" color={colors.cream} size={28} />
       </Link>
 
-      <section className="pixel-box panel" aria-live="polite">
-        <p className="result-test">Surat Yap</p>
-        <div className="result-stage is-large">
-          <PixelPicture key={character.id} rows={character.rows} className="result-picture" />
+      {character ? (
+        <>
+          <section className="pixel-box panel" aria-live="polite">
+            <p className="result-test">{isNew ? 'Yeni karakter buldun!' : 'Surat Yap'}</p>
+            <div className="result-stage is-large">
+              <PixelPicture key={character.id} rows={character.rows} className="result-picture" />
+            </div>
+            <h1 className="result-name">{character.name}</h1>
+            <p className="character-kind">{character.kind}</p>
+            <p className="result-comment">{character.comment}</p>
+          </section>
+          <ShareButton
+            key={character.id}
+            card={{ title: 'Surat Yap', name: character.name, comment: character.comment, rows: character.rows, color: character.color }}
+          />
+          <Link to="/test/hangi-ulkeye-ait-olmalisin" className="pixel-box pixel-button is-quiet is-wide">
+            Peki hangi ülkeye aitsin?
+          </Link>
+        </>
+      ) : (
+        <>
+          <h1 className="screen-title">Surat Yap</h1>
+          <p className="screen-lead">Suratını yap, karakterin çıksın.</p>
+        </>
+      )}
+
+      <div className="photo-box">
+        {error && <p className="error-text" role="alert">{error}</p>}
+        <label className={`pixel-box pixel-button is-wide ${character ? 'is-dark' : ''}`}>
+          {isReading ? 'Suratına bakıyorum…' : character ? 'Başka fotoğraf seç' : 'Fotoğraf seç'}
+          <input type="file" accept="image/*" onChange={handlePhoto} disabled={isReading} />
+        </label>
+        <p>Yüzün karşıdan görünsün. Fotoğrafın telefonundan çıkmaz.</p>
+      </div>
+
+      <h2 className="home-heading">Koleksiyon</h2>
+      <p className="screen-lead">{countText(found.length)}</p>
+      <ul className="collection">
+        {characters.map((item) => {
+          const isFound = found.includes(item.id);
+          return (
+            <li key={item.id} className={`pixel-box ${isFound ? '' : 'is-dark'}`} style={isFound ? { '--color': item.color } : undefined}>
+              <PixelPicture rows={item.rows} className={isFound ? undefined : 'is-shadow'} />
+              <strong>{isFound ? item.name : '???'}</strong>
+              {!isFound && <span>{item.hint}</span>}
+            </li>
+          );
+        })}
+      </ul>
+
+      <details className="picker" open={isPickerOpen} onToggle={(event) => setIsPickerOpen(event.currentTarget.open)}>
+        <summary>Karakterini kendin seç</summary>
+        <p>Buradan seçtiklerin koleksiyona girmez.</p>
+        <div className="character-buttons">
+          {characters.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handlePick(item)}
+              aria-pressed={item === character}
+              className={`pixel-box pixel-button ${item === character ? '' : 'is-dark'}`}
+            >
+              <PixelPicture rows={item.rows} />
+              {item.name}
+            </button>
+          ))}
         </div>
-        <h1 className="result-name">{character.name}</h1>
-        <p className="character-kind">{character.kind}</p>
-        <p className="result-comment">{character.comment}</p>
-      </section>
+      </details>
 
       {import.meta.env.OLCUM && <Link to="/surat-olcum" className="pixel-box pixel-button is-quiet is-wide">Surat ölçümü</Link>}
-
-      <div className="character-buttons">
-        {characters.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => handleSelect(item)}
-            aria-pressed={item === character}
-            className={`pixel-box pixel-button ${item === character ? '' : 'is-dark'}`}
-          >
-            <PixelPicture rows={item.rows} />
-            {item.name}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

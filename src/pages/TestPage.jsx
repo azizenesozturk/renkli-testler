@@ -7,6 +7,7 @@ import { calculateResult, shuffleOptions } from '../services/scoring';
 import { saveTestResult } from '../services/historyService';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
+import ShareButton from '../components/common/ShareButton';
 import QuestionCard from '../components/Test/QuestionCard';
 
 // /test adresi rastgele bir teste gönderir
@@ -115,8 +116,11 @@ function TestRunner({ test }) {
                 </li>
               ))}
             </ul>
+            <ShareButton
+              card={{ title: test.title, name: result.winner.name, rows: pictures[test.icon].rows, color: pictures[test.icon].color }}
+            />
             <div className="result-actions">
-              <button onClick={handleRestart} className="pixel-box pixel-button">Tekrar çöz</button>
+              <button onClick={handleRestart} className="pixel-box pixel-button is-dark">Tekrar çöz</button>
               <Link to="/test" state={{ except: test.id }} className="pixel-box pixel-button is-quiet">Başka test</Link>
             </div>
           </div>

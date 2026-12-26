@@ -25,12 +25,15 @@ async function createReader() {
   });
 }
 
-export function loadFaceReader() {
+// mode: kamera için 'VIDEO', fotoğraf için 'IMAGE'
+export async function loadFaceReader(mode) {
   readerPromise ??= createReader().catch((err) => {
     readerPromise = null;
     throw err;
   });
-  return readerPromise;
+  const reader = await readerPromise;
+  await reader.setOptions({ runningMode: mode });
+  return reader;
 }
 
 const toDegrees = (radians) => (radians * 180) / Math.PI;
@@ -44,9 +47,8 @@ function readPose(matrix) {
   };
 }
 
-// Videonun o anki karesindeki yüz sayısı ve kullandığımız sayılar
-export function readFrame(reader, video) {
-  const result = reader.detectForVideo(video, performance.now());
+// Yüz sayısını ve yalnızca kullandığımız sayıları alır
+function toNumbers(result) {
   const faces = result.faceLandmarks.length;
   if (faces !== 1) return { faces };
 
@@ -55,4 +57,57 @@ export function readFrame(reader, video) {
     if (USED_SHAPES.includes(categoryName)) values[categoryName] = score;
   }
   return { faces, values };
+}
+
+// Videonun o anki karesini okur
+export function readFrame(reader, video) {
+  return toNumbers(reader.detectForVideo(video, performance.now()));
+}
+
+const LOAD_LIMIT_MS = 45000;
+const MAX_PHOTO_SIZE = 1280;
+
+async function openPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const scale = Math.min(1, MAX_PHOTO_SIZE / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.naturalWidth * scale);
+    canvas.height = Math.round(image.naturalHeight * scale);
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+// Fotoğrafı cihazda okur, geriye yalnızca sayıları ya da sorunun adını verir
+export async function readPhoto(file) {
+  let photo;
+  try {
+    photo = await openPhoto(file);
+  } catch (err) {
+    console.error('Fotoğraf açılamadı:', err);
+    return { problem: 'unreadable' };
+  }
+
+  let timer;
+  try {
+    const tooSlow = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Surat okuyucu zamanında açılmadı')), LOAD_LIMIT_MS);
+    });
+    const reader = await Promise.race([loadFaceReader('IMAGE'), tooSlow]);
+    const { faces, values } = toNumbers(reader.detect(photo));
+    if (faces === 0) return { problem: 'none' };
+    if (faces > 1) return { problem: 'many' };
+    return { values };
+  } catch (err) {
+    console.error('Surat okunamadı:', err);
+    return { problem: 'reader' };
+  } finally {
+    clearTimeout(timer);
+  }
 }

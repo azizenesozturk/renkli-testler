@@ -18,7 +18,7 @@ export function medianOf(frames) {
 }
 
 // Her surat için "değer / eşik". 1 ve üstü "bu surat yapılmış" demektir.
-export function scoreFaces(neutral, face) {
+export function scoreFaces(neutral, face, headLimits = { yaw: 14, pitch: 12 }) {
   const change = (key) => face[key] - neutral[key];
   const both = (key) => (change(`${key}Left`) + change(`${key}Right`)) / 2;
 
@@ -43,19 +43,25 @@ export function scoreFaces(neutral, face) {
     lupur: when(!isOpen, change('mouthPucker') / 0.45),
     vak: when(!isOpen && !isSmiling, browUp / 0.35),
     tursu: when(!isOpen, both('mouthFrown') / 0.2),
-    pispis: Math.abs(change('yaw')) / 14,
+    pispis: Math.abs(change('yaw')) / headLimits.yaw,
     yamuk: when(!isOpen, mouthSide / 0.3),
-    cakil: change('pitch') / 12,
+    cakil: change('pitch') / headLimits.pitch,
   };
 }
 
 // Baş belirgin dönünce ağız ve kaş sayıları da kayar, o yüzden önce başa bakılır
-export function findCharacter(neutral, face) {
-  const scores = scoreFaces(neutral, face);
+export function findCharacter(neutral, face, headLimits) {
+  const scores = scoreFaces(neutral, face, headLimits);
   const best = (ids) => ids.reduce((a, b) => (scores[b] > scores[a] ? b : a));
 
   const head = best(['pispis', 'cakil']);
   if (scores[head] >= 1) return head;
   const expression = best(Object.keys(scores).filter((id) => id !== 'pispis' && id !== 'cakil'));
   return scores[expression] >= 1 ? expression : 'tas';
+}
+
+// Fotoğrafta normal duruş bilinmez: yüzün düz baktığı varsayılır, baş için daha belirgin bir hareket istenir
+export function findCharacterInPhoto(face) {
+  const straight = Object.fromEntries(Object.keys(face).map((key) => [key, 0]));
+  return findCharacter(straight, face, { yaw: 20, pitch: 15 });
 }

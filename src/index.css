@@ -360,7 +360,24 @@ button.pixel-box:active {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  margin-top: 36px;
+}
+
+.share {
+  margin-top: 32px;
+}
+
+/* Alttaki iki düğmeyle aynı hizada dursun */
+.result-layout .share .is-wide {
+  width: 100%;
+  margin: 0;
+}
+
+.share-message {
+  min-height: 34px;
+  padding-top: 16px;
+  color: var(--color-light-blue);
+  font-size: 15px;
+  text-align: center;
 }
 
 .pixel-button {
@@ -840,6 +857,89 @@ button.pixel-box:active {
   height: 64px;
 }
 
+.photo-box {
+  margin: 36px 0 44px;
+}
+
+.photo-box p {
+  margin-top: 20px;
+  color: var(--color-light-blue);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.photo-box .error-text {
+  margin: 0 0 20px;
+  color: var(--color-pink);
+  font-size: 16px;
+}
+
+/* Dosya kutusu görünmez ama klavyeyle seçilebilir */
+.photo-box label {
+  position: relative;
+}
+
+.photo-box input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.photo-box label:focus-within {
+  outline: 3px solid var(--color-neon-green);
+  outline-offset: 12px;
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin-bottom: 40px;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.collection li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 2px;
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.collection svg {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+}
+
+.collection .is-shadow rect {
+  fill: var(--color-ink);
+}
+
+.picker {
+  margin-bottom: 32px;
+}
+
+.picker summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.picker p {
+  margin-bottom: 20px;
+  color: var(--color-light-blue);
+  font-size: 15px;
+}
+
 /* Surat ölçümü (yalnızca yerelde) */
 .measure-stage {
   display: grid;
@@ -893,6 +993,10 @@ button.pixel-box:active {
 }
 
 @media (min-width: 720px) {
+  .collection {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .history-list {
     grid-template-columns: 1fr 1fr;
     gap: 34px 28px;

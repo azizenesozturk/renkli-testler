@@ -1,6 +1,6 @@
 // Surat Yap karakterleri. Resimler 32x32, renk harfleri pictures.js içindeki palette'ten gelir.
 export const characters = [
-  { id: 'kikir', name: 'Kıkır', kind: 'Çan takan keçi', comment: 'Cenazede bile gülmeni tutamazsın.', color: '#FFA061', rows: [
+  { id: 'kikir', name: 'Kıkır', kind: 'Çan takan keçi', comment: 'Cenazede bile gülmeni tutamazsın.', hint: 'Kocaman gül', color: '#FFA061', rows: [
     '......kkk..............kkk......',
     '.....kkkkk............kkkkk.....',
     '....kktttkk..........kktttkk....',
@@ -34,7 +34,7 @@ export const characters = [
     '....kkxxwwwwwkkkkkkwwwwwxxwkk...',
     '....kkxxwwwwwwwwwwwwwwwwxxwkk...',
   ] },
-  { id: 'hoot', name: 'Hööt', kind: 'Gözleri fırlamış baykuş', comment: 'Faturayı gördüğün an.', color: '#4ED6B6', rows: [
+  { id: 'hoot', name: 'Hööt', kind: 'Gözleri fırlamış baykuş', comment: 'Faturayı gördüğün an.', hint: 'Ağzın açık kalsın', color: '#4ED6B6', rows: [
     '................................',
     '.......k................k.......',
     '......kkk..............kkk......',
@@ -68,7 +68,7 @@ export const characters = [
     '.........kkkkkkkkkkkkkk.........',
     '..........kkkk....kkkk..........',
   ] },
-  { id: 'homur', name: 'Homur', kind: 'Yosunlu kaya', comment: 'Sabah kimse seninle konuşmasın.', color: '#BBA0FF', rows: [
+  { id: 'homur', name: 'Homur', kind: 'Yosunlu kaya', comment: 'Sabah kimse seninle konuşmasın.', hint: 'Kaşlarını çat', color: '#BBA0FF', rows: [
     '................................',
     '.............kkkkkkkkk..........',
     '............kkkkkkkkkkk.........',
@@ -102,7 +102,7 @@ export const characters = [
     '....kkkkkkkkkkkkkkkkkkkkkkkkk...',
     '.....kkkkkkkkkkkkkkkkkkkkkkk....',
   ] },
-  { id: 'pirpir', name: 'Pırpır', kind: 'Korsan kirpi', comment: 'Bir planın var ama kötü bir plan.', color: '#FFD84D', rows: [
+  { id: 'pirpir', name: 'Pırpır', kind: 'Korsan kirpi', comment: 'Bir planın var ama kötü bir plan.', hint: 'Tek gözünü kırp', color: '#FFD84D', rows: [
     '............kkkkkkkkk...........',
     '...........kkkkkkkkkkk..........',
     '..........kkqqqqqqqqqkk.........',
@@ -136,7 +136,7 @@ export const characters = [
     '.....kk..................kk.....',
     '................................',
   ] },
-  { id: 'horul', name: 'Horul', kind: 'Yastık taşıyan ayı', comment: 'Beş dakika daha dedin, üç saat oldu.', color: '#8DB1FF', rows: [
+  { id: 'horul', name: 'Horul', kind: 'Yastık taşıyan ayı', comment: 'Beş dakika daha dedin, üç saat oldu.', hint: 'Gözlerini kapat', color: '#8DB1FF', rows: [
     '.............kkkkkkkk...........',
     '............kkkkkkkbkkk.........',
     '...........kkbbbbbbbbkkkk.......',
@@ -170,7 +170,7 @@ export const characters = [
     '.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.',
     '..kkkk....................kkkk..',
   ] },
-  { id: 'lupur', name: 'Lüpür', kind: 'Kravatlı balık', comment: 'Çayı höpürdeterek içiyorsun.', color: '#FF8FB8', rows: [
+  { id: 'lupur', name: 'Lüpür', kind: 'Kravatlı balık', comment: 'Çayı höpürdeterek içiyorsun.', hint: 'Dudaklarını büz', color: '#FF8FB8', rows: [
     '.................k..............',
     '................kkkkkkk.........',
     '...............kkvkkkkkk........',
@@ -204,7 +204,7 @@ export const characters = [
     '............kyyyyyk.............',
     '.............kkykk..............',
   ] },
-  { id: 'vak', name: 'Müfettiş Vak', kind: 'Büyüteçli ördek', comment: 'Bu işte bir iş var.', color: '#5CC8F2', rows: [
+  { id: 'vak', name: 'Müfettiş Vak', kind: 'Büyüteçli ördek', comment: 'Bu işte bir iş var.', hint: 'Kaşlarını kaldır', color: '#5CC8F2', rows: [
     '................................',
     '............kkkk................',
     '.........kkkkkkkkkk.............',
@@ -238,7 +238,7 @@ export const characters = [
     '..kooooyyyyyyyyyykkyyyyyyyykkkk.',
     '..kooooyyyyyyyyyyykkkkkkkkkk....',
   ] },
-  { id: 'tursu', name: 'Turşu Bey', kind: 'Üzgün salatalık', comment: 'Son dilimi başkası yedi.', color: '#FF8A78', rows: [
+  { id: 'tursu', name: 'Turşu Bey', kind: 'Üzgün salatalık', comment: 'Son dilimi başkası yedi.', hint: 'Ağzını aşağı sarkıt', color: '#FF8A78', rows: [
     '...........kkkkkkkkkk...........',
     '..........kkkkkkkkkkkk..........',
     '.........kkqqqqqqqqqqkk.........',
@@ -272,7 +272,7 @@ export const characters = [
     '..........kkkkkkkkkkkk..........',
     '............kkkkkkkk............',
   ] },
-  { id: 'pispis', name: 'Pis Pis', kind: 'Burnu mandallı kokarca', comment: 'Buzdolabında bir şey ölmüş.', color: '#93DD62', rows: [
+  { id: 'pispis', name: 'Pis Pis', kind: 'Burnu mandallı kokarca', comment: 'Buzdolabında bir şey ölmüş.', hint: 'Başını yana çevir', color: '#93DD62', rows: [
     '..kkk......kkk..................',
     '.wrrrk....wrrrk...........kkk...',
     '.wrrrk...kwrrk......kkkk.kkkkk..',
@@ -306,7 +306,7 @@ export const characters = [
     '.........kkqwwwwqqqqqqqqqqqkkkk.',
     '.........kkqwwwwqqqqqqqqqqqkkk..',
   ] },
-  { id: 'yamuk', name: 'Yamuk', kind: 'Eğri kabuklu salyangoz', comment: 'İnanmadın ama belli etmiyorsun.', color: '#F794E4', rows: [
+  { id: 'yamuk', name: 'Yamuk', kind: 'Eğri kabuklu salyangoz', comment: 'İnanmadın ama belli etmiyorsun.', hint: 'Ağzını yana kaydır', color: '#F794E4', rows: [
     '..........................k.....',
     '..........kkkk......kkkkkkkk....',
     '...kkkk..kwwwwk....kkkkkkkokk...',
@@ -340,7 +340,7 @@ export const characters = [
     '....kkkkkkkkkkkkkkkkkkkkkkkkkk..',
     '................................',
   ] },
-  { id: 'cakil', name: 'Çakıl', kind: 'Gözlüğünü kaybetmiş köstebek', comment: 'Tabelayı okuyormuş gibi yapıyorsun.', color: '#FCEFCD', rows: [
+  { id: 'cakil', name: 'Çakıl', kind: 'Gözlüğünü kaybetmiş köstebek', comment: 'Tabelayı okuyormuş gibi yapıyorsun.', hint: 'Çeneni yukarı kaldır', color: '#FCEFCD', rows: [
     '................................',
     '................................',
     '................................',
@@ -374,7 +374,7 @@ export const characters = [
     '..kkkkkkkknnttttttttnnkkkkkkkk..',
     '..kknnnnnnnnnnnnnnnnnnnnnneekk..',
   ] },
-  { id: 'tas', name: 'Taş Surat', kind: 'Çiçekli heykel', comment: 'İçinde fırtına, dışında taş.', color: '#5FE0A0', rows: [
+  { id: 'tas', name: 'Taş Surat', kind: 'Çiçekli heykel', comment: 'İçinde fırtına, dışında taş.', hint: 'Hiçbir şey yapma', color: '#5FE0A0', rows: [
     '..............kkk...............',
     '..........kkkkrrrk.kkk..........',
     '.........kwwkrrrrrkyyyk.........',

@@ -96,4 +96,12 @@ export const countries = [
   { face: 'cakil', id: 'zimbabve', name: 'Zimbabve', kind: 'Kökleri havada sanılan baobablar', comment: 'Baobabın dalları köke benziyor, ağaç sanki ters dikilmiş. Çeneni kaldırdın, belki sen terssin.' },
   { face: 'cakil', id: 'kirgizistan', name: 'Kırgızistan', kind: 'Kuyruğuna sarılan kar leoparı', comment: "Tanrı Dağları'ndaki kar leoparı üşüyünce kalın kuyruğuna sarılıyor. Tepeye bakarken boynuna atkı al." },
   { face: 'tas', id: 'tas', name: 'İngiltere', kind: 'Kıpırdamayan Stonehenge taşları', comment: "Stonehenge'in taşları binlerce yıldır kıpırdamadan duruyor. Aralarına geçsen kimse fark etmez." },
+  { face: 'tas', id: 'misir', name: 'Mısır', kind: 'İstifini bozmayan Sfenks', comment: 'Sfenks dört bin yılı aşkın süredir aynı yüzle oturuyor. Bakışma yarışında ilk ciddi rakibin.' },
+  { face: 'tas', id: 'cekya', name: 'Çekya', kind: 'Kendi kendine duran taş kemer', comment: "Pravčická kapısı Avrupa'nın en büyük doğal kumtaşı kemerlerinden. Altından geçtin, ikiniz de tepki vermediniz." },
+  { face: 'tas', id: 'mikronezya', name: 'Mikronezya', kind: 'Yerinden oynamayan taş paralar', comment: "Yap Adası'nın taş paralarının en büyükleri tonlarca ağır. Cüzdana sığmıyor, sen de hiç bozuntuya vermiyorsun." },
+  { face: 'tas', id: 'nijerya', name: 'Nijerya', kind: 'Yolun kenarındaki yüzlü dev kaya', comment: "Zuma Kayası'nın üstünde yüze benzer çizgiler var. İkiniz karşılıklı oturdunuz, kimse gülmedi." },
+  { face: 'tas', id: 'kanada', name: 'Kanada', kind: 'Hiç durmadan baraj yapan kunduz', comment: 'Kunduz bütün gün dal taşıyıp baraj kuruyor, yüz ifadesine vakti kalmıyor. Bir dal da sana verdi.' },
+  { face: 'tas', id: 'ispanya', name: 'İspanya', kind: 'Kulağı püsküllü vaşak', comment: 'İber vaşağının kulaklarında püskül, yanaklarında favori var. Bakıyor, bakıyor, sen de bakıyorsun.' },
+  { face: 'tas', id: 'hirvatistan', name: 'Hırvatistan', kind: 'Benekli köpeğin kıyısı', comment: 'Dalmaçyalının adı bu kıyıdan geliyor, yavrular bembeyaz doğup sonra benekleniyor. Şaşırdın ama yüzüne vurmadı.' },
+  { face: 'tas', id: 'portekiz', name: 'Portekiz', kind: 'Kabuğunu veren mantar meşesi', comment: 'Şişe mantarı bu meşenin kabuğundan yapılıyor, soyulan kabuk yeniden çıkıyor. Ağaç hiç ses etmedi, sen de etme.' },
 ];

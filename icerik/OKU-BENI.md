@@ -6,6 +6,7 @@ Dosyaları herhangi bir metin düzenleyiciyle aç, yazıyı değiştir, kaydet. 
 
 - `# ` testin adı, `### ` sonuç adı ya da soru.
 - Sonucun altındaki yazı, o sonucun yorumudur.
+- Sonucun altındaki `simge:` satırı o sonucun kendi resmini seçer, dokunma. Satır yoksa testin resmi çıkar.
 - Şık satırı: `- Sonuç adı: şık yazısı`. Baştaki ad ekranda görünmez, puanın kime gideceğini söyler.
 - Bir sonucun adını değiştirirsen şıkların başındaki adı da değiştir.
 - Sonuç adında iki nokta (`:`) kullanma.

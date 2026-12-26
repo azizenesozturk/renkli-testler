@@ -35,10 +35,16 @@ export default function GamePage() {
   const openTopics = wordLists.filter((list) => unusedWords(list, usedWords).length > 0);
 
   function addPlayer() {
-    if (!newPlayerName.trim()) return;
-    setPlayers([...players, newPlayerName.trim()]);
-    if (players.length + 1 >= 2) setError('');
-    setScores((prev) => ({ ...prev, [newPlayerName.trim()]: 0 }));
+    const name = newPlayerName.trim();
+    if (!name) return;
+    // Puanlar ada yazılır, aynı adda iki oyuncunun puanı karışır
+    if (players.includes(name)) {
+      setError(`${name} zaten listede, başka bir ad yaz`);
+      return;
+    }
+    setPlayers([...players, name]);
+    setError('');
+    setScores((prev) => ({ ...prev, [name]: 0 }));
     setNewPlayerName('');
   }
 

@@ -4,21 +4,27 @@ simge: tea
 ## Sonuçlar
 
 ### İnce Belli
+simge: inceBelli
 Klasiksin, modan geçmez, tabağın bile yanında gelir. Seni tutan önce parmağını yakar, sonra bırakamaz. Bir oturuşta altı kez doldurulursun ve kimse saymaz.
 
 ### Dev Kupa
+simge: devKupa
 Sana çay koyan demliği bitiriyor. "Bir bardak içip kalkacağım" diyenler seninle iki saat oturdu. Üstünde komik bir yazı var ve hâlâ kendin gülüyorsun.
 
 ### Karton Bardak
+simge: kartonBardak
 Hep yoldasın, hep acelen var, kapağın da tam oturmuyor. Üstüne adını yanlış yazdılar, sen de düzeltmedin, artık adın o. Hızlı yaşıyorsun, dibin hafiften yumuşuyor.
 
 ### Misafir Fincanı
+simge: misafirFincani
 Vitrinde yaşıyorsun ve yılda iki kez dışarı çıkıyorsun. Ev halkı sana dokunamaz, ama hiç tanımadıkları biri gelince en önde sen varsın. Takımın on iki kişilikti, on birincinin başına ne geldiği konuşulmuyor.
 
 ### Termos Kapağı
+simge: termosKapagi
 Aslında kapaksın ama iş başa düşünce bardak oldun. Dağda, otobüste, maç kuyruğunda hep sen varsın. Bulaşık makinesi yüzü görmedin, macera yüzü çok gördün.
 
 ### Kulpu Kırık Kupa
+simge: kirikKupa
 Kaç kez "artık atalım" dediler, her sabah yine seni aldılar. İçinde bazen çay, bazen kalem, bir ara da maydanoz vardı. Evin en sevilen üyesisin, bunu yalnızca söylemiyorlar.
 
 ## Sorular

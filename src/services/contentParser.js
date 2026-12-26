@@ -39,7 +39,8 @@ export function parseTest(text, file) {
       test.icon = line.slice('simge:'.length).trim();
     } else if (section === 'Sonuçlar' && test.results.length > 0) {
       const result = test.results.at(-1);
-      result.comment = `${result.comment} ${line}`.trim();
+      if (line.startsWith('simge:')) result.icon = line.slice('simge:'.length).trim();
+      else result.comment = `${result.comment} ${line}`.trim();
     } else if (section === 'Sorular' && test.questions.length > 0 && line.startsWith('- ')) {
       const parts = splitAtColon(line.slice(2));
       if (!parts || !parts[1]) fail(file, number, 'Şık "- Sonuç adı: şık yazısı" biçiminde olmalı.');

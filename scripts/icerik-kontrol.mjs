@@ -2,6 +2,8 @@
 // Yazım hatası, eksik soru, sonucu ele veren şık ve dengesiz sonuç dağılımı arar.
 import { readdirSync, readFileSync } from 'node:fs';
 import { parseTest, parseWordList } from '../src/services/contentParser.js';
+import { pictures } from '../src/data/pictures.js';
+import { resultPictures } from '../src/data/resultPictures.js';
 import { calculateResult, shuffleOptions } from '../src/services/scoring.js';
 
 const ROUNDS = 20000;
@@ -35,6 +37,8 @@ function checkTest(test) {
   if (test.questions.length !== 8) add(`8 soru olmalı, ${test.questions.length} tane var.`);
   if (names.length < 6) add(`En az 6 sonuç olmalı, ${names.length} tane var.`);
   if (new Set(names).size !== names.length) add('Aynı adda iki sonuç var.');
+  if (!pictures[test.icon]) add(`"${test.icon}" adında bir simge yok.`);
+  for (const r of test.results) if (r.icon && !resultPictures[r.icon]) add(`"${r.name}" sonucundaki "${r.icon}" adında bir simge yok.`);
   for (const r of test.results) if (!r.comment) add(`"${r.name}" sonucunun yorumu yok.`);
 
   for (const q of test.questions) {

@@ -29,6 +29,8 @@ export default function FacePage() {
   const [isNew, setIsNew] = useState(false);
   const [isReading, setIsReading] = useState(false);
   const [error, setError] = useState('');
+  // Karakterleri önceden göstermesin diye elle seçme yalnızca surat okunamayınca çıkar
+  const [needsPicker, setNeedsPicker] = useState(import.meta.env.OLCUM);
   const [isPickerOpen, setIsPickerOpen] = useState(false);
 
   // Elle seçilen karakter koleksiyona girmez
@@ -51,9 +53,11 @@ export default function FacePage() {
     setIsReading(false);
     if (problem) {
       setError(photoProblems[problem]);
+      setNeedsPicker(true);
       if (problem === 'reader') setIsPickerOpen(true);
       return;
     }
+    setNeedsPicker(import.meta.env.OLCUM);
 
     const id = findCharacterInPhoto(values);
     setCharacter(characters.find((item) => item.id === id));
@@ -124,23 +128,25 @@ export default function FacePage() {
         })}
       </ul>
 
-      <details className="picker" open={isPickerOpen} onToggle={(event) => setIsPickerOpen(event.currentTarget.open)}>
-        <summary>Karakterini kendin seç</summary>
-        <p>Buradan seçtiklerin koleksiyona girmez.</p>
-        <div className="character-buttons">
-          {characters.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => handlePick(item)}
-              aria-pressed={item === character}
-              className={`pixel-box pixel-button ${item === character ? '' : 'is-dark'}`}
-            >
-              <PixelPicture rows={item.rows} />
-              {item.name}
-            </button>
-          ))}
-        </div>
-      </details>
+      {needsPicker && (
+        <details className="picker" open={isPickerOpen} onToggle={(event) => setIsPickerOpen(event.currentTarget.open)}>
+          <summary>Karakterini kendin seç</summary>
+          <p>Buradan seçtiklerin koleksiyona girmez.</p>
+          <div className="character-buttons">
+            {characters.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => handlePick(item)}
+                aria-pressed={item === character}
+                className={`pixel-box pixel-button ${item === character ? '' : 'is-dark'}`}
+              >
+                <PixelPicture rows={item.rows} />
+                {item.name}
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
 
       {import.meta.env.OLCUM && <Link to="/surat-olcum" className="pixel-box pixel-button is-quiet is-wide">Surat ölçümü</Link>}
     </div>

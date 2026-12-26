@@ -18,7 +18,7 @@ export default function HomePage() {
     <div className="page">
       <header className="home-header">
         <a href="https://denden.vercel.app" className="home-brand">
-          <img src="/logo.png" alt="" width="56" height="56" />
+          <img src="/logo-kucuk.png" alt="" width="56" height="56" />
           <span>DenDen</span>
         </a>
         <Link to="/gecmis" className="home-history">

@@ -1,16 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
-import { pictures } from '../data/pictures';
-import { tests } from '../services/content';
+import { resultPicture } from '../services/content';
 import { getTestHistory, deleteTestResult } from '../services/historyService';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
-
-// Adı değişmiş ya da kaldırılmış testler zar resmiyle görünür
-function pictureOf(title) {
-  return tests.find((test) => test.title === title)?.icon ?? 'dice';
-}
 
 export default function HistoryPage() {
   const [history, setHistory] = useState(getTestHistory);
@@ -28,10 +22,10 @@ export default function HistoryPage() {
 
       <ul className="history-list">
         {history.map((item) => {
-          const picture = pictureOf(item.topic);
+          const picture = resultPicture(item.topic, item.winnerLabel);
           return (
-            <li key={item.id} className="pixel-box history-card" style={{ '--color': pictures[picture].color }}>
-              <PixelPicture name={picture} className="history-picture" />
+            <li key={item.id} className="pixel-box history-card" style={{ '--color': picture.color }}>
+              <PixelPicture rows={picture.rows} className="history-picture" />
               <div>
                 <h2 className="history-test">{item.topic}</h2>
                 <p>Sonuç: <strong>{item.winnerLabel}</strong> (%{item.percentage})</p>

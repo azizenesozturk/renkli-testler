@@ -803,8 +803,9 @@ button.pixel-box:active {
 }
 
 .history-picture {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
+  margin-right: 6px;
 }
 
 .history-test {

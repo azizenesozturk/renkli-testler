@@ -1,3 +1,5 @@
+import { pictures } from '../data/pictures';
+import { resultPictures } from '../data/resultPictures';
 import { parseTest, parseWordList } from './contentParser';
 
 const testFiles = import.meta.glob('/icerik/testler/*.md', { query: '?raw', import: 'default', eager: true });
@@ -16,6 +18,14 @@ function readAll(files, parse) {
 
 export const tests = readAll(testFiles, parseTest);
 export const wordLists = readAll(wordFiles, parseWordList);
+
+// Sonucun kendi resmi varsa onu, yoksa testin resmini verir. Adı değişmiş ya da kaldırılmış testler zar resmiyle görünür.
+export function resultPicture(title, resultName) {
+  const test = tests.find((item) => item.title === title);
+  const picture = pictures[test?.icon ?? 'dice'];
+  const icon = test?.results.find((item) => item.name === resultName)?.icon;
+  return { color: picture.color, rows: resultPictures[icon] ?? picture.rows };
+}
 
 // "Rastgele Test" için; az önce çözülen test yeniden gelmesin diye dışarıda bırakılır
 export function pickRandomTest(exceptId) {

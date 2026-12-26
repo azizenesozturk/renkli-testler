@@ -2,7 +2,7 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useState, useRef } from 'react';
 import { colors } from '../data/colors';
 import { pictures } from '../data/pictures';
-import { tests, pickRandomTest } from '../services/content';
+import { tests, pickRandomTest, resultPicture } from '../services/content';
 import { calculateResult, shuffleOptions } from '../services/scoring';
 import { saveTestResult } from '../services/historyService';
 import Icon from '../components/common/Icon';
@@ -54,6 +54,7 @@ function TestRunner({ test }) {
       advancing.current = false;
       if (currentIndex < questions.length - 1) {
         setCurrentIndex(currentIndex + 1);
+        window.scrollTo(0, 0);
       } else {
         finishTest(newAnswers);
       }
@@ -86,8 +87,9 @@ function TestRunner({ test }) {
 
   // ------- SONUÇ EKRANI -------
   if (result) {
+    const picture = resultPicture(test.title, result.winner.name);
     return (
-      <div className="page result" style={{ '--color': pictures[test.icon].color }}>
+      <div className="page result" style={{ '--color': picture.color }}>
         <Link to="/" aria-label="Ana sayfaya dön" className="back-link">
           <Icon name="back" color={colors.cream} size={28} />
         </Link>
@@ -95,8 +97,8 @@ function TestRunner({ test }) {
         <div className="result-layout">
           <section className="pixel-box result-prize">
             <p className="result-test">{test.title}</p>
-            <div className="result-stage">
-              <PixelPicture name={test.icon} className="result-picture" />
+            <div className={`result-stage ${picture.rows.length === 32 ? 'is-large' : ''}`}>
+              <PixelPicture rows={picture.rows} className="result-picture" />
             </div>
             <h1 className="result-name">{result.winner.name}</h1>
             <p className="result-comment">{result.winner.comment}</p>
@@ -117,7 +119,7 @@ function TestRunner({ test }) {
               ))}
             </ul>
             <ShareButton
-              card={{ title: test.title, name: result.winner.name, rows: pictures[test.icon].rows, color: pictures[test.icon].color }}
+              card={{ title: test.title, name: result.winner.name, rows: picture.rows, color: picture.color }}
             />
             <div className="result-actions">
               <button onClick={handleRestart} className="pixel-box pixel-button is-dark">Tekrar çöz</button>

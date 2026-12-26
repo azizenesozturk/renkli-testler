@@ -4,21 +4,27 @@ simge: plug
 ## Sonuçlar
 
 ### Elektrikli Süpürge
+simge: supurge
 Bir odaya girince herkes sesini yükseltiyor ya da odadan çıkıyor. Ortalığı toparlıyorsun, ama kediyle aranız açık. İçinde iki toka, bir düğme ve kayıp bir küpe var, kimseye söylemiyorsun.
 
 ### Buzdolabı
+simge: buzdolabi
 Soğuk duruyorsun ama herkes derdini gece yarısı sana açıyor. Üstün mıknatıs dolu, her tatilden biri sana bir şey getirmiş. Bazen kimse yokken kendi kendine mırıldanıyorsun, duyduk.
 
 ### Tost Makinesi
+simge: tostMakinesi
 İki dakikada ısınıyorsun, beş dakikada olay çıkarıyorsun. En dar zamanda herkesi sen kurtarıyorsun. Kenarından taşan kaşar senin imzan, silmeye çalışma, çıkmıyor.
 
 ### Çamaşır Makinesi
+simge: camasirMakinesi
 Her şeyi içine atıyorsun, sonra bir gün sıkma programında salona kadar yürüyorsun. Herkesin kirli çamaşırını biliyorsun ama camından izleyenlere renk vermiyorsun. Bir kez renk verdin, o da pembeydi.
 
 ### Vantilatör
+simge: vantilator
 Kafanı sürekli iki yana sallıyorsun, onaylıyor musun belli değil. Yazın kraliyet ailesi gibi karşılanıyorsun, kışın balkonda poşetin içindesin. Karşına geçip "aaaa" diyen herkes senin gerçek dostun.
 
 ### Ütü
+simge: utu
 Kırışık bir plan görünce buhar çıkarıyorsun. Üstünden geçtiğin konu bir daha açılmıyor. Evden çıkan herkes yarı yolda durup seni düşünüyor: "Acaba fişte mi kaldı?"
 
 ## Sorular

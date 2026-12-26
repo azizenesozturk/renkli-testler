@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { lazy, Suspense, useLayoutEffect } from 'react';
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import TestPage, { RandomTestRedirect } from './pages/TestPage';
 import GamePage from './pages/GamePage';
@@ -9,6 +9,14 @@ import FacePage from './pages/FacePage';
 const MeasurePage = import.meta.env.OLCUM ? lazy(() => import('./pages/MeasurePage')) : null;
 
 function App() {
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+
+  // Yeni sayfa en üstten açılsın; geri tuşunda (POP) eski yerini tarayıcı bulur
+  useLayoutEffect(() => {
+    if (navigationType !== 'POP') window.scrollTo(0, 0);
+  }, [pathname, navigationType]);
+
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />

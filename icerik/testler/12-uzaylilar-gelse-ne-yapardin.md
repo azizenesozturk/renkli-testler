@@ -4,21 +4,27 @@ simge: ufo
 ## Sonuçlar
 
 ### Çay İkram Eden
+simge: cayIkram
 Evren seni "kapıda bekletmeyen insan" olarak kayda geçirdi. Uzaylılar istilayı unuttu, üçüncü bardaktalar ve kurabiye tarifini soruyorlar. Giderken ellerine de bir poşet verdin, içinde börek var.
 
 ### Pazarlıkçı
+simge: pazarlikci
 Dünya'yı almaya geldiler, sen onlara iki halı ve bir kettle sattın. "Abi bu gemi çok yakıyor mu?" sorusuyla morallerini bozdun. Işın silahını da yarı fiyatına kapattın, garantisi yok.
 
 ### Gemiye Atlayan
+simge: gemiyeAtlayan
 Kapı açıldı, daha kimse konuşmadan sen içerideydin. Kemerini taktın, "cam kenarı benim" dedin. Ailene Satürn'den kartpostal atacaksın, posta ücreti biraz tuzlu.
 
 ### Canlı Yayıncı
+simge: canliYayinci
 İlk temas anında ışığı beğenmeyip onları gemiye geri yolladın, tekrar indiler. "Uzaylıyla bir günüm" videon üç galakside gündem oldu. Yorumların yarısı anlaşılmıyor, öbür yarısı "ilk" yazmış.
 
 ### Fark Etmeyen
+simge: farkEtmeyen
 Uzay gemisi bahçene indi, sen "komşu yine tadilata başladı" dedin. Yeşil biri yol sordu, tarif ettin, işine devam ettin. Üç gün sonra haberlerde görüp "aa, o çocuk" diyeceksin.
 
 ### Dolaba Saklanan
+simge: dolap
 Kışlık montların arasında, elinde bisküviyle gayet mantıklı bir hayat kurdun. Uzaylılar gideli iki hafta oldu ama sen emin olmak istiyorsun. Bu arada dolapta kaybettiğin eldiveni buldun, yani kârlısın.
 
 ## Sorular

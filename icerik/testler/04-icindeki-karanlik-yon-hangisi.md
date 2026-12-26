@@ -4,21 +4,27 @@ simge: darkSide
 ## Sonuçlar
 
 ### Son Dilim Hırsızı
+simge: sonDilim
 "Bunu yiyen var mı?" sorusunu lokma ağzındayken soruyorsun. Tabakta kalan son dilim, seni görünce kendi kendine eksiliyor. Ailen artık pastayı sayıyla kesiyor.
 
 ### Görüldü Bırakan
+simge: goruldu
 Mesajı okudun, içinden cevap verdin, hayatına devam ettin. Üç hafta sonra "yeni gördüm" yazacaksın ve kimse inanmayacak. Telefonun elinde doğmuşsun ama bunu ispatlayamıyorlar.
 
 ### Spoiler Canavarı
+simge: spoiler
 "Söylemeyeceğim ama sonuna çok şaşıracaksın" diyerek bütün filmi anlattın. Arkadaşların seninle sinemaya kulak tıkacıyla geliyor. Bu cümlenin sonunu da sen söylerdin zaten.
 
 ### Kumanda Diktatörü
+simge: kumandaTahti
 Uyuyorsun, ama kanal değişince gözünü açıp "izliyordum" diyorsun. Salondaki koltuk tahtın, battaniye pelerinin. Pilleri çıkarıp yanında taşıdığın da konuşuluyor.
 
 ### Kin Defteri Tutan
+simge: kinDefteri
 2009'da sana su getirmeyen kuzenini unutmadın. Defterin üçüncü cildine geçtin, dizini bile var. "Yok canım, kırılmadım" dediğin an kalemin sesi duyuluyor.
 
 ### Şarj Vampiri
+simge: sarjVampiri
 Senin telefonun hep yüzde üç, başkasının kablosu hep sende. "İki dakika takayım" dedin, mevsim değişti. Kablonu almaya gelenler aynada yansımanı göremediğini söylüyor.
 
 ## Sorular

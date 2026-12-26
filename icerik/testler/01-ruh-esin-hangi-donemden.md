@@ -4,21 +4,27 @@ simge: heart
 ## Sonuçlar
 
 ### Taş Devri
+simge: mamut
 Ruh eşin seni görünce "Hmm" dedi ve bu onun en uzun aşk şiiriydi. Doğum gününü unutmaz, çünkü takvim daha icat edilmedi. İlk buluşmada mamut var, tatlı da mamut.
 
 ### Antik Mısır
+simge: misirKedisi
 Ruh eşin sana çiçek değil, piramit yaptırıyor. Teslim süresi kırk yıl, ama jest jesttir. Kediniz evin reisi olacak, bunu şimdiden kabul et.
 
 ### Orta Çağ
+simge: sovalye
 Ruh eşin camının altında şiir okuyor, komşular da bir kova su hazırlıyor. Sana gelmek için üç gün at sürdü, yanlış kaleye gitti. Yine de zırhıyla sarılmaya çalışması çok tatlı.
 
 ### Yetmişler
+simge: yetmisler
 Ruh eşin kapıdan dans ederek girdi, hâlâ mutfağa varamadı. Pantolonunun paçasına iki kişi sığıyor. Kavga ettiğinizde plağın öbür yüzünü çeviriyor ve konu kapanıyor.
 
 ### İki Binler Başı
+simge: ikiBinler
 Ruh eşin seni bir kez çaldırıp kapattı, bu "seni düşünüyorum" demek. Kontörü olsaydı arardı. Sana özel karışık CD hazırladı, on iki şarkının dokuzu aynı.
 
 ### Uzak Gelecek
+simge: uzakGelecek
 Ruh eşin henüz doğmadı ama buluşma için takvimine seni ekledi. Mars'tan geleceği için biraz gecikebilir. Trafik vardı derse inan, meteor trafiği gerçekten kötü.
 
 ## Sorular

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { colors } from '../data/colors';
 import { pictures } from '../data/pictures';
+import { characters } from '../data/characters';
 import { tests } from '../services/content';
 import Icon from '../components/common/Icon';
 import PixelPicture from '../components/common/PixelPicture';
@@ -47,6 +48,16 @@ export default function HomePage() {
             <PixelPicture name={item.picture} className="feature-picture" />
           </Link>
         ))}
+        {/* Surat Yap bitene kadar yalnızca yerelde görünür */}
+        {import.meta.env.OLCUM && (
+          <Link to="/surat-yap" className="pixel-box feature-card" style={{ '--color': characters[0].color }}>
+            <span>
+              <span className="feature-title">Surat Yap</span>
+              <span className="feature-text">Suratını yap, karakterin çıksın</span>
+            </span>
+            <PixelPicture rows={characters[0].rows} className="feature-picture" />
+          </Link>
+        )}
       </div>
 
       <h2 className="home-heading">Testler</h2>

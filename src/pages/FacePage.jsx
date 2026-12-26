@@ -30,6 +30,8 @@ export default function FacePage() {
         <p className="result-comment">{character.comment}</p>
       </section>
 
+      {import.meta.env.OLCUM && <Link to="/surat-olcum" className="pixel-box pixel-button is-quiet is-wide">Surat ölçümü</Link>}
+
       <div className="character-buttons">
         {characters.map((item) => (
           <button

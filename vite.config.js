@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // Surat Yap sitede açık mı? Açmak için true yap. Kapalıyken kartı görünmez, adresini yazan ana sayfaya gider.
-const SURAT_YAP_ACIK = false
+const SURAT_YAP_ACIK = true
 
 // Dışarı istek engeli vercel.json'da durur; yerelde de aynısı geçerli olsun diye oradan okunur
 const policy = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8')).headers[0].headers[0].value

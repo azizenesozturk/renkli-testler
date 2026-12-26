@@ -52,7 +52,7 @@ export default function HomePage() {
         {import.meta.env.SURAT_YAP && (
           <Link to="/surat-yap" className="pixel-box feature-card" style={{ '--color': characters[0].color }}>
             <span>
-              <span className="feature-title">Surat Yap</span>
+              <span className="feature-title">Surat Yap <span className="trial-badge">Deneme</span></span>
               <span className="feature-text">Suratını yap, karakterin çıksın</span>
             </span>
             <PixelPicture rows={characters[0].rows} className="feature-picture" />

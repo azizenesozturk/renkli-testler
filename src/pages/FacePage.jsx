@@ -118,7 +118,7 @@ export default function FacePage() {
       {character ? (
         <>
           <section className="pixel-box panel" aria-live="polite">
-            <p className="result-test">{isNew ? 'Yeni karakter buldun!' : 'Surat Yap'}</p>
+            <p className="result-test">{isNew ? 'Yeni karakter buldun!' : 'Surat Yap'} <span className="trial-badge">Deneme</span></p>
             <div className="result-stage is-large">
               <PixelPicture key={character.id} rows={character.rows} className="result-picture" />
             </div>
@@ -136,7 +136,7 @@ export default function FacePage() {
         </>
       ) : (
         <>
-          <h1 className="screen-title">Surat Yap</h1>
+          <h1 className="screen-title">Surat Yap <span className="trial-badge">Deneme</span></h1>
           <p className="screen-lead">Suratını yap, karakterin çıksın.</p>
         </>
       )}

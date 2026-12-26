@@ -93,4 +93,12 @@ export const characters = [
   { face: 'cakil', id: 'topac', name: 'Topaç', kind: 'Burnunda top tutan fok', comment: 'Çorbayı taşırken nefesini tutuyorsun.' },
   { face: 'cakil', id: 'gunebakan', name: 'Günebakan', kind: 'Telefonu çeksin diye uzayan ayçiçeği', comment: 'İnternet çeksin diye kolunu havaya kaldırıyorsun.' },
   { face: 'tas', id: 'tas', name: 'Taş Surat', kind: 'Çiçekli heykel', comment: 'İçinde fırtına, dışında taş.' },
+  { face: 'tas', id: 'buzluk', name: 'Buzluk', kind: 'Çözülmeyi reddeden buz kalıbı', comment: 'Şakayı anladın, gülmeyi haftaya bıraktın.' },
+  { face: 'tas', id: 'kumpir', name: 'Kumpir', kind: 'Kanepeye kök salmış patates', comment: 'Heyecandan yerinde duramıyorsun, bunu bir tek sen biliyorsun.' },
+  { face: 'tas', id: 'duvar', name: 'Duvar', kind: 'Mesajı görüp susan tuğla', comment: 'Üç sayfalık mesaja "tamam" yazıp telefonu bıraktın.' },
+  { face: 'tas', id: 'sipsak', name: 'Şipşak', kind: '"Gülümse" demekten yorulan fotoğraf makinesi', comment: 'Vesikalıkta da böyle çıktın, düğünde de.' },
+  { face: 'tas', id: 'bip', name: 'Bip', kind: 'Duygu güncellemesi bekleyen robot', comment: 'Hediyeyi açıp "güzelmiş" dedin. Bu senin sevinç çığlığındı.' },
+  { face: 'tas', id: 'kati', name: 'Katı', kind: 'Fazla haşlanmış yumurta', comment: 'Sürpriz parti yaptılar, "kapıyı kapatın" dedin.' },
+  { face: 'tas', id: 'sakin', name: 'Sakin', kind: 'Başında mandalina taşıyan kapibara', comment: 'Evi su bastı, sen çoraplarını çıkardın.' },
+  { face: 'tas', id: 'teflon', name: 'Teflon', kind: 'Hiçbir şeyin yapışmadığı tava', comment: 'Laf sana geliyor, kayıp yere düşüyor.' },
 ];

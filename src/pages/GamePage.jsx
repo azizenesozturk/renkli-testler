@@ -15,7 +15,6 @@ export default function GamePage() {
   const [gameStarted, setGameStarted] = useState(false);
   const [gameEnded, setGameEnded] = useState(false);
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
-  const [guesserName, setGuesserName] = useState('');
   const [scores, setScores] = useState({});
 
   const [usedWords, setUsedWords] = useState([]);
@@ -28,6 +27,9 @@ export default function GamePage() {
   const [penalty, setPenalty] = useState('');
 
   const timerRef = useRef(null);
+  // Sıra listeye göre döner: bu turda tahmin eden, sonraki turda anlatır
+  const nextPlayerIndex = (currentPlayerIndex + 1) % players.length;
+  const guesserName = players[nextPlayerIndex];
   const openTopics = wordLists.filter((list) => unusedWords(list, usedWords).length > 0);
 
   useEffect(() => {
@@ -58,10 +60,7 @@ export default function GamePage() {
     }
     setError('');
     setGameStarted(true);
-    const firstAnlatanIndex = Math.floor(Math.random() * players.length);
-    setCurrentPlayerIndex(firstAnlatanIndex);
-    const candidates = players.filter((_, i) => i !== firstAnlatanIndex);
-    setGuesserName(candidates[Math.floor(Math.random() * candidates.length)]);
+    setCurrentPlayerIndex(Math.floor(Math.random() * players.length));
   }
 
   function handlePickTopic(wordList) {
@@ -103,19 +102,8 @@ export default function GamePage() {
     setRoundResult('gaveUp');
   }
 
-  function pickRandomPlayerIndex() {
-    return Math.floor(Math.random() * players.length);
-  }
-
-  function pickRandomGuesser(excludeIndex) {
-    const candidates = players.filter((_, i) => i !== excludeIndex);
-    return candidates[Math.floor(Math.random() * candidates.length)];
-  }
-
   function nextTurn() {
-    const newAnlatanIndex = pickRandomPlayerIndex();
-    setCurrentPlayerIndex(newAnlatanIndex);
-    setGuesserName(pickRandomGuesser(newAnlatanIndex));
+    setCurrentPlayerIndex(nextPlayerIndex);
     setWordData(null);
     setRoundResult(null);
     setPenalty('');
@@ -470,7 +458,7 @@ export default function GamePage() {
             Doğru kelime: <strong>{wordData.word}</strong>
           </p>
           <p style={{ color: colors.cream, fontSize: '16px', marginBottom: '20px' }}>
-            Ceza: <strong>{penalty}</strong>
+            {currentPlayer} cezayı yapıyor: <strong>{penalty}</strong>
           </p>
           <button onClick={nextTurn} className="btn btn-primary" style={{ width: '100%' }}>
             Cezayı Yaptım, Devam Et

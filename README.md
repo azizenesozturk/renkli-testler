@@ -15,7 +15,7 @@ Eğlenceli kişilik testleri ve grupça oynanan bir tahmin oyunu. Bütün içeri
 ### 🎮 Tahmin Oyunu
 - 10 konu, 400 kelime; aynı oyunda kelime tekrar etmez
 - 3 anlatım modu: Sessiz, Serbest, Karma
-- Rastgele anlatan ve tahmin eden seçimi
+- Anlatan ve tahmin eden her turda sırayla değişir
 - 60 saniyelik süre, 24 farklı ceza
 
 ## İçeriği düzenlemek

@@ -16,7 +16,7 @@ export default function HistoryPage() {
 
       {history.length === 0 && (
         <p style={{ color: colors.lightBlue }}>
-          Henüz çözülmüş bir test yok. Hadi bir tane oluştur!
+          Henüz çözülmüş bir test yok. Hadi bir tane çöz!
         </p>
       )}
 

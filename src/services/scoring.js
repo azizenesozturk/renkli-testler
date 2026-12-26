@@ -11,8 +11,13 @@ export function calculateResult(results, questions, answers) {
   const winner = leaders[Math.floor(Math.random() * leaders.length)];
 
   const percentages = results
-    .map((r) => ({ name: r.name, percentage: Math.round((points[r.name] / questions.length) * 100) }))
-    .sort((a, b) => b.percentage - a.percentage || (b.name === winner.name) - (a.name === winner.name));
+    .map((r) => ({ name: r.name, percentage: Math.floor((points[r.name] / questions.length) * 100) }))
+    .sort((a, b) => points[b.name] - points[a.name] || (b.name === winner.name) - (a.name === winner.name));
+
+  // Aşağı yuvarlamadan artan puanlar, küsuratı en büyük olanlara dağıtılır: toplam hep 100 olur
+  const remainder = ({ name }) => (points[name] * 100) % questions.length;
+  const missing = 100 - percentages.reduce((sum, p) => sum + p.percentage, 0);
+  [...percentages].sort((a, b) => remainder(b) - remainder(a)).slice(0, missing).forEach((p) => { p.percentage += 1; });
 
   return { winner, percentage: percentages[0].percentage, percentages };
 }
